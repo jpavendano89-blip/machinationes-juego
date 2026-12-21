@@ -1,0 +1,14 @@
+{
+ "n": 1797806458,
+ "build": "122bd8",
+ "proto": 3,
+ "minApp": {
+  "android": 2,
+  "windows": 2,
+  "ios": 1
+ },
+ "download": {
+  "android": "https://github.com/jpavendano89-blip/machinationes-juego/releases/latest/download/Machinationes.apk",
+  "windows": "https://github.com/jpavendano89-blip/machinationes-juego/releases/latest/download/Machinationes-windows.exe"
+ }
+}
