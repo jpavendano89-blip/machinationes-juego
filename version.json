@@ -3,7 +3,7 @@
  "build": "03ca5b",
  "proto": 4,
  "minApp": {
-  "android": 2,
+  "android": 3,
   "windows": 2,
   "ios": 1
  },
