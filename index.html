@@ -1921,6 +1921,43 @@ html.en #modal.sheet.mini .mbox h2::after{content:'  ▲ tap to continue'}
 /* Navegantes + Mercaderes y Bárbaros: mapa con la ficha del otro escenario */
 .mxnm{position:relative;display:inline-block;font-style:normal}.mxnm .frsi{position:absolute;right:-8px;bottom:-4px}.mxnm .frsi svg,.mxnm .frsi .cico,.mxnm .frsi .frf,.mxnm .frsi .frg{width:28px !important;height:28px !important;filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 2px #fff)}#lb-x h4.mxsub,h4.mxsub{font-size:14px;margin:10px 0 2px}.nvsc .mxnm{flex:none}
 #siege.pehud .mxph svg{width:20px;height:20px;flex:none}#siege.pehud .mxph .mxnear{color:#b3261e}
+/* Revisión UX de la partida (2027-01-01): botones con nombre, lo principal destacado, nada tapado */
+.mtabs .mt-left small,.mtabs .mt-right small{display:block;font-size:11px;line-height:1.1;font-weight:700}
+.mtabs .mt-left,.mtabs .mt-right{line-height:1;text-align:center}
+.mt-right svg.hammers{display:block;margin:0 auto}
+.ctab .ctr:not(.buy){opacity:1;color:#5d5340}
+.ctab .ctr:not(.buy) .cico{opacity:.55}
+.ctab.cards2 .rc.miss{background:transparent;border-style:dashed;border-color:#b0793f}
+.choices .mquit{margin-top:10px;border:2px solid #b23b3b}
+.score.fin td:nth-child(2){white-space:nowrap;font-weight:700}
+@media (max-width:900px){
+  .game.tabbed .boardroll:disabled{visibility:hidden}
+  .game.tabbed #b-end2{background:#2f6d4f;color:#fff;border:2px solid #cfe6d6;font-size:15px;padding:9px 14px}
+  .game.tabbed.dr-right .mtabs .mt-right{right:min(270px,82vw)}
+  .score.fin,.score.fin tbody{display:block;width:100%}
+  .score.fin tr{display:grid;grid-template-columns:1fr auto;padding:7px 0;border-top:1px solid #8886}
+  .score.fin td{padding:1px 4px}
+  .score.fin td:nth-child(3){grid-column:1/-1}
+}
+@media (max-width:900px) and (orientation:portrait){
+  .game.tabbed .mt-right svg.hammers{width:24px;height:24px}
+  .game.tabbed .mtabs .mt-left,.game.tabbed .mtabs .mt-right{width:63px;height:50px;padding:3px 2px}
+  .game.tabbed .mtabs .mt-left small,.game.tabbed .mtabs .mt-right small{font-size:10.5px;letter-spacing:-.2px}
+  .game.tabbed.ms-on .mtabs .mt-left{top:calc(100% - 162px - var(--mb)) !important} /* a la altura de Construir: así no pisa la franja de recursos */
+}
+@media (min-width:901px) and (min-height:521px){
+  .game.tabbed.myt>header #status{flex:0 1 auto;margin-right:auto;background:#ffd166;color:#2a2420;font-weight:700;border-radius:999px;padding:5px 14px}
+  .game.tabbed.myt>header .hbtns{margin-left:0}
+  .game.mach.tabbed footer.mfoot2 #side{container-type:size}
+  @container (max-height:64px){.game.mach.tabbed footer.mfoot2 #side .stit{display:none !important}} /* sin espacio, mejor nada que un título cortado */
+  .game.mach.tabbed footer.mfoot2 #side .stit{display:flex;flex-direction:column;box-sizing:border-box;max-height:100%}
+  .game.mach.tabbed footer.mfoot2 #side .stit .titles{display:flex;flex-direction:column;min-height:0}
+  .game.mach.tabbed footer.mfoot2 #side .stit .tts{flex:1 1 auto;min-height:0}
+  .game.mach.tabbed footer.mfoot2 #side .stit .ttl1{display:flex;min-height:0}
+  .game.mach.tabbed footer.mfoot2 #side .stit .ttl1 svg{height:100%;min-height:0}
+}
+#modal .tmsg.thint{color:#8a4a12}
+@media (max-width:900px){#modal .tmsg.thint{color:#ffd166}}
 /* Mesa: pantalla de los juegos aparte (Dice Game, Junior, The Struggle). Ver mesa.js */
 .game.mesa .tagb em{font-style:normal}
 .game.mesa{position:fixed;inset:0;height:auto;min-height:0;display:grid;overflow:hidden;grid-template-columns:230px minmax(0,1fr) 270px;grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"h h h" "l m p" "f f f"}
@@ -2901,6 +2938,64 @@ html.cam .lobby:not(.lb-flat)[data-step="1"] .hub .hb-top{top:max(4px,calc(var(-
 .hub .hb-wart{width:clamp(170px,36%,360px)}
 .hub .hb-wk.ga .hb-wart{right:118px}
 .lobby:not(.lb-flat)[data-step="1"] .hub .hb-in .lb-join{margin:0;justify-self:auto;align-self:auto}
+/* ---------------- un juego, sus mapas y escenarios (revisión UX 2027-01-01) ---------------- */
+.hub .hb-sec+.hb-sec{margin-top:14px}
+.hub .hb-sec h4{font:700 14px/1.2 'Cinzel',Georgia,serif;letter-spacing:.04em;color:var(--hb-gold2);margin:0 0 8px}
+.hub .hb-sec h4 small{font:600 12px 'Segoe UI',system-ui,sans-serif;opacity:.7;margin-left:2px}
+.hb-hit{font-size:11.5px;line-height:1.25;color:#f0cf7e}
+.hub .hb-scen{display:flex;gap:10px;align-items:center;text-align:left;background:#0a1c29;border:1px solid #d9b56a88;border-radius:12px;padding:10px 11px;flex-wrap:wrap}
+.hub .hb-scen:not(:disabled):hover{border-color:#f0cf7e}
+.hub .hb-scen.none{border-color:#ffffff22;cursor:default;opacity:1}
+.hub .hb-spic{flex:none;width:58px;display:grid;place-items:center}.hub .hb-spic svg{width:58px;height:46px;max-width:100%}
+.hub .hb-stx{flex:1 1 150px;min-width:0;display:grid;gap:2px}
+.hub .hb-stx small{font-size:12px;color:#cfc3a6}.hub .hb-stx b{font-size:15px;line-height:1.25}
+.hub .hb-stx em{font-style:normal;font-size:12.5px;line-height:1.35;color:#d8ccb0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3;overflow:hidden}
+.hub .hb-sgo{flex:1 1 100%;color:var(--hb-gold2);font-weight:700;font-size:13.5px}
+.pcv-box.scen-box{width:min(760px,94vw);max-width:none;max-height:90dvh;display:flex;flex-direction:column;padding:0;overflow:hidden;background:#0f2a3d;color:#f3e6c8;box-sizing:border-box}
+.scen-h{padding:16px 20px 8px}.scen-h small{color:#f0cf7e;font-weight:600;font-size:13px}.scen-h h2{font:700 21px/1.2 'Cinzel',Georgia,serif;margin:2px 0 0;color:#f3e6c8}
+.scen-l{overflow-y:auto;padding:0 20px 12px;flex:1;min-height:0}
+.scen-box #lb-x h4{font:700 14.5px/1.3 'Cinzel',Georgia,serif;color:#f0cf7e;margin:14px 0 4px}
+.scen-box #lb-x .hint,.scen-box #lb-x .muted,.scen-box #lb-x label,.scen-box #lb-x label span{color:#d8ccb0}
+.scen-box #lb-x label b{color:#f3e6c8}
+.scen-box #lb-x .lb-vars label{background:#173a52;border-color:#3d6078}
+.scen-box #lb-x .nvscens button,.scen-box #lb-x .mxpairs button{background:#173a52;color:#f3e6c8;border:1px solid #3d6078;border-radius:10px;box-shadow:none}
+.scen-box #lb-x .nvscens button.on,.scen-box #lb-x .mxpairs button.on{background:#24557a;outline:3px solid #f0cf7e}
+.scen-box .nvscens.msc{background:none}
+.scen-box .scen-ok{margin:10px 20px 16px;padding:12px;border:0;border-radius:12px;font:700 18px 'Cinzel',Georgia,serif;color:#2a1d08;background:linear-gradient(#f3d58b,#c99a3e);cursor:pointer}
+#lb-x .xs-sub{margin:0 0 4px}
+#lb-x .xs-more:not(:empty){margin-top:16px;border-top:1px solid #c9b48a66;padding-top:4px}
+/* «Mapa y jugadores»: el juego ya viene elegido, no se vuelve a preguntar entre todos */
+.lobby:not(.lb-flat) .modes{display:none}
+.lobby.lb-flat .lb-game{display:none}
+.lb-game{display:flex;gap:14px;align-items:center}
+.lb-game .hb-gart{width:132px;height:74px;flex:none}.lb-game>div{flex:1;min-width:0;display:grid;gap:3px}
+.lb-game b{font:700 18px/1.2 'Cinzel',Georgia,serif}.lb-game span:not([class]){font-size:13.5px;line-height:1.35}
+.hb-gart svg{width:100%;height:100%}
+.hb-gart .hb-gico svg{width:42px;height:42px}
+/* la lista completa se cortaba a la derecha */
+.pcv-box:has(.hb-sheet){width:min(900px,94vw);max-width:none;box-sizing:border-box}.hb-sheet{min-width:0}
+@media (min-width:761px){
+  .lobby:not(.lb-flat)[data-step="1"] .hub .hb-grid{display:block;flex:1;min-height:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#d9b56a88 transparent;padding:2px 8px 2px 2px}
+  .hub .hb-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:12px}
+}
+@media (max-width:760px){
+  .lobby:not(.lb-flat)[data-step="1"] .hub .hb-grid{display:block;overflow:visible;padding:0}
+  .lobby:not(.lb-flat)[data-step="1"] .hub .hb-row{display:flex;overflow-x:auto;gap:8px;scrollbar-width:none;padding:2px}
+  .lobby:not(.lb-flat)[data-step="1"] .hub .hb-row .hb-g{flex:0 0 112px;padding:5px}
+  .lobby:not(.lb-flat)[data-step="1"] .hub .hb-row .hb-g b{font-size:11.5px}
+  .lobby:not(.lb-flat)[data-step="1"] .hub .hb-scen{order:4;flex:none;padding:8px 11px}
+  .lobby:not(.lb-flat)[data-step="1"] .hub .hb-go{order:5}
+  .lobby:not(.lb-flat)[data-step="1"] .hub .hb-in .lb-join{order:6}
+  .hub .hb-stx em{display:none}.hub .hb-sgo{flex:none}.hub .hb-stx{flex:1 1 120px}
+  .hub .hb-spic{width:44px}.hub .hb-spic svg{width:44px;height:36px}
+  .scen-h{padding:14px 14px 6px}.scen-l{padding:0 14px 10px}.scen-box .scen-ok{margin:8px 14px 14px}
+  .scen-box .nvscens{grid-template-columns:repeat(2,1fr)}
+  .lb-game{flex-wrap:wrap}.lb-game .hb-gart{width:96px;height:56px}.lb-game button{width:100%}
+  .lobby:not(.lb-flat):is([data-step="2"],[data-step="3"]) .lb-title{visibility:hidden}
+}
+@media (min-width:1200px){.hub #hb-q{width:215px}}
+@media (max-width:760px){.lb-steps li{letter-spacing:-.01em;padding-right:0}.lb-steps li:last-child{flex:.7}.lb-steps li:first-child{flex:.6}}
+@media (max-width:760px){.hb-sheet .hb-g b{font-size:10.5px;letter-spacing:0}.hb-sheet .hb-g{padding:6px}}
 /* generado por tools/make-dark-theme.py: no editar a mano (correcciones en tools/dark-extra.css) */
 html.dark{--panel:#1f2c38;--parch:#1f2c38;--parch2:#26354a;--ink:#ece3d0;--muted:#a99f8e;--line:#3a4f62;color-scheme:dark}
 :where(html.dark) button{border:1px solid #3a4f62;background:#1f2c38;color:#ece3d0}
@@ -3059,6 +3154,7 @@ html.dark{--panel:#1f2c38;--parch:#1f2c38;--parch2:#26354a;--ink:#ece3d0;--muted
 :where(html.dark) .netrk u{background:#1f2c38}
 :where(html.dark) .nesl i{background:#1f2c38}
 :where(html.dark) .nesl.g i.on{color:#2a2420}
+:where(html.dark) .ctab .ctr:not(.buy){color:#b9af9c}
 :where(html.dark) .setup-card{background:#1f2c38}
 :where(html.dark) .setup-card h3::after{color:#2a2420}
 :where(html.dark) .setup-card input:not([type=checkbox]):not([type=radio]),:where(html.dark) .setup-card select,:where(html.dark) .setup-card textarea{background:#1f2c38;border:1px solid #3a4f62;color:#ece3d0}
@@ -3134,6 +3230,7 @@ html.dark{--panel:#1f2c38;--parch:#1f2c38;--parch2:#26354a;--ink:#ece3d0;--muted
 :where(html.dark) .game.tabbed.ms-on #status{border:1px solid #3a4f62}
 :where(html.dark) .game.ms-on .bnr{border:1px solid #3a4f62}}
 @media (min-width:901px) and (min-height:521px){:where(html.dark) #bank .useddev{background:#1f2c38;border:1px solid #3a4f62;color:#ece3d0}}
+@media (max-width:900px){:where(html.dark) .game.tabbed #b-end2{border:2px solid #3a4f62}}
 /* correcciones a mano del modo oscuro */
 :where(html.dark) .orient button.on{background:#3a3220;color:#f7e3a3}
 :where(html.dark) .lb-me:not(.none){background:linear-gradient(#26354a,#1f2c38);color:#ece3d0}
@@ -3231,9 +3328,11 @@ html.dark figure.vpchart{outline:1px solid var(--dline)}
 /* CRONICAS */
 html.dark .crbad{color:#ff9a8f}html.dark .crrec span,html.dark .crtrack span{border-color:#8fa3b5}html.dark .crtrack .gift,html.dark .crtrack .end{border-color:#f0a53d}
 /* fin CRONICAS */
+html.dark #modal .tmsg.thint{color:#ffd166}
+:where(html.dark) #hb-q,:where(html.dark) .hb-gart.ga{outline:1px solid var(--dline);outline-offset:-1px}
 
 </style></head><body><div id="app"></div><script>
-window.GAME_BUILD='ccbc4a';
+window.GAME_BUILD='4256fb';
 window.GAME_PLATFORM=window.GAME_PLATFORM||'web';
 /* PeerJS 1.5.5 — MIT License — https://peerjs.com — Copyright (c) 2015 Michelle Bu and Eric Zhang */
 (()=>{function e(e,t,n,r){Object.defineProperty(e,t,{get:n,set:r,enumerable:!0,configurable:!0})}function t(e){return e&&e.__esModule?e.default:e}class n{constructor(){this.chunkedMTU=16300,this._dataCount=1,this.chunk=e=>{let t=[],n=e.byteLength,r=Math.ceil(n/this.chunkedMTU),i=0,s=0;for(;s<n;){let o=Math.min(n,s+this.chunkedMTU),a=e.slice(s,o),c={__peerData:this._dataCount,n:i,data:a,total:r};t.push(c),s=o,i++}return this._dataCount++,t}}}class r{append_buffer(e){this.flush(),this._parts.push(e)}append(e){this._pieces.push(e)}flush(){if(this._pieces.length>0){let e=new Uint8Array(this._pieces);this._parts.push(e),this._pieces=[]}}toArrayBuffer(){let e=[];for(let t of this._parts)e.push(t);return function(e){let t=0;for(let n of e)t+=n.byteLength;let n=new Uint8Array(t),r=0;for(let t of e){let e=new Uint8Array(t.buffer,t.byteOffset,t.byteLength);n.set(e,r),r+=t.byteLength}return n}(e).buffer}constructor(){this.encoder=new TextEncoder,this._pieces=[],this._parts=[]}}function i(e){return new o(e).unpack()}function s(e){let t=new a,n=t.pack(e);return n instanceof Promise?n.then(()=>t.getBuffer()):t.getBuffer()}class o{unpack(){let e,t=this.unpack_uint8();if(t<128)return t;if((224^t)<32)return(224^t)-32;if((e=160^t)<=15)return this.unpack_raw(e);if((e=176^t)<=15)return this.unpack_string(e);if((e=144^t)<=15)return this.unpack_array(e);if((e=128^t)<=15)return this.unpack_map(e);switch(t){case 192:return null;case 193:case 212:case 213:case 214:case 215:return;case 194:return!1;case 195:return!0;case 202:return this.unpack_float();case 203:return this.unpack_double();case 204:return this.unpack_uint8();case 205:return this.unpack_uint16();case 206:return this.unpack_uint32();case 207:return this.unpack_uint64();case 208:return this.unpack_int8();case 209:return this.unpack_int16();case 210:return this.unpack_int32();case 211:return this.unpack_int64();case 216:return e=this.unpack_uint16(),this.unpack_string(e);case 217:return e=this.unpack_uint32(),this.unpack_string(e);case 218:return e=this.unpack_uint16(),this.unpack_raw(e);case 219:return e=this.unpack_uint32(),this.unpack_raw(e);case 220:return e=this.unpack_uint16(),this.unpack_array(e);case 221:return e=this.unpack_uint32(),this.unpack_array(e);case 222:return e=this.unpack_uint16(),this.unpack_map(e);case 223:return e=this.unpack_uint32(),this.unpack_map(e)}}unpack_uint8(){let e=255&this.dataView[this.index];return this.index++,e}unpack_uint16(){let e=this.read(2),t=(255&e[0])*256+(255&e[1]);return this.index+=2,t}unpack_uint32(){let e=this.read(4),t=((256*e[0]+e[1])*256+e[2])*256+e[3];return this.index+=4,t}unpack_uint64(){let e=this.read(8),t=((((((256*e[0]+e[1])*256+e[2])*256+e[3])*256+e[4])*256+e[5])*256+e[6])*256+e[7];return this.index+=8,t}unpack_int8(){let e=this.unpack_uint8();return e<128?e:e-256}unpack_int16(){let e=this.unpack_uint16();return e<32768?e:e-65536}unpack_int32(){let e=this.unpack_uint32();return e<0x80000000?e:e-0x100000000}unpack_int64(){let e=this.unpack_uint64();return e<0x8000000000000000?e:e-0xffffffffffffffff}unpack_raw(e){if(this.length<this.index+e)throw Error(`BinaryPackFailure: index is out of range ${this.index} ${e} ${this.length}`);let t=this.dataBuffer.slice(this.index,this.index+e);return this.index+=e,t}unpack_string(e){let t,n,r=this.read(e),i=0,s="";for(;i<e;)(t=r[i])<160?(n=t,i++):(192^t)<32?(n=(31&t)<<6|63&r[i+1],i+=2):(224^t)<16?(n=(15&t)<<12|(63&r[i+1])<<6|63&r[i+2],i+=3):(n=(7&t)<<18|(63&r[i+1])<<12|(63&r[i+2])<<6|63&r[i+3],i+=4),s+=String.fromCodePoint(n);return this.index+=e,s}unpack_array(e){let t=Array(e);for(let n=0;n<e;n++)t[n]=this.unpack();return t}unpack_map(e){let t={};for(let n=0;n<e;n++)t[this.unpack()]=this.unpack();return t}unpack_float(){let e=this.unpack_uint32();return(0==e>>31?1:-1)*(8388607&e|8388608)*2**((e>>23&255)-127-23)}unpack_double(){let e=this.unpack_uint32(),t=this.unpack_uint32(),n=(e>>20&2047)-1023;return(0==e>>31?1:-1)*((1048575&e|1048576)*2**(n-20)+t*2**(n-52))}read(e){let t=this.index;if(t+e<=this.length)return this.dataView.subarray(t,t+e);throw Error("BinaryPackFailure: read index out of range")}constructor(e){this.index=0,this.dataBuffer=e,this.dataView=new Uint8Array(this.dataBuffer),this.length=this.dataBuffer.byteLength}}class a{getBuffer(){return this._bufferBuilder.toArrayBuffer()}pack(e){if("string"==typeof e)this.pack_string(e);else if("number"==typeof e)Math.floor(e)===e?this.pack_integer(e):this.pack_double(e);else if("boolean"==typeof e)!0===e?this._bufferBuilder.append(195):!1===e&&this._bufferBuilder.append(194);else if(void 0===e)this._bufferBuilder.append(192);else if("object"==typeof e)if(null===e)this._bufferBuilder.append(192);else{let t=e.constructor;if(e instanceof Array){let t=this.pack_array(e);if(t instanceof Promise)return t.then(()=>this._bufferBuilder.flush())}else if(e instanceof ArrayBuffer)this.pack_bin(new Uint8Array(e));else if("BYTES_PER_ELEMENT"in e)this.pack_bin(new Uint8Array(e.buffer,e.byteOffset,e.byteLength));else if(e instanceof Date)this.pack_string(e.toString());else if(e instanceof Blob)return e.arrayBuffer().then(e=>{this.pack_bin(new Uint8Array(e)),this._bufferBuilder.flush()});else if(t==Object||t.toString().startsWith("class")){let t=this.pack_object(e);if(t instanceof Promise)return t.then(()=>this._bufferBuilder.flush())}else throw Error(`Type "${t.toString()}" not yet supported`)}else throw Error(`Type "${typeof e}" not yet supported`);this._bufferBuilder.flush()}pack_bin(e){let t=e.length;if(t<=15)this.pack_uint8(160+t);else if(t<=65535)this._bufferBuilder.append(218),this.pack_uint16(t);else if(t<=0xffffffff)this._bufferBuilder.append(219),this.pack_uint32(t);else throw Error("Invalid length");this._bufferBuilder.append_buffer(e)}pack_string(e){let t=this._textEncoder.encode(e),n=t.length;if(n<=15)this.pack_uint8(176+n);else if(n<=65535)this._bufferBuilder.append(216),this.pack_uint16(n);else if(n<=0xffffffff)this._bufferBuilder.append(217),this.pack_uint32(n);else throw Error("Invalid length");this._bufferBuilder.append_buffer(t)}pack_array(e){let t=e.length;if(t<=15)this.pack_uint8(144+t);else if(t<=65535)this._bufferBuilder.append(220),this.pack_uint16(t);else if(t<=0xffffffff)this._bufferBuilder.append(221),this.pack_uint32(t);else throw Error("Invalid length");let n=r=>{if(r<t){let t=this.pack(e[r]);return t instanceof Promise?t.then(()=>n(r+1)):n(r+1)}};return n(0)}pack_integer(e){if(e>=-32&&e<=127)this._bufferBuilder.append(255&e);else if(e>=0&&e<=255)this._bufferBuilder.append(204),this.pack_uint8(e);else if(e>=-128&&e<=127)this._bufferBuilder.append(208),this.pack_int8(e);else if(e>=0&&e<=65535)this._bufferBuilder.append(205),this.pack_uint16(e);else if(e>=-32768&&e<=32767)this._bufferBuilder.append(209),this.pack_int16(e);else if(e>=0&&e<=0xffffffff)this._bufferBuilder.append(206),this.pack_uint32(e);else if(e>=-0x80000000&&e<=0x7fffffff)this._bufferBuilder.append(210),this.pack_int32(e);else if(e>=-0x8000000000000000&&e<=0x8000000000000000)this._bufferBuilder.append(211),this.pack_int64(e);else if(e>=0&&e<=0xffffffffffffffff)this._bufferBuilder.append(207),this.pack_uint64(e);else throw Error("Invalid integer")}pack_double(e){let t=0;e<0&&(t=1,e=-e);let n=Math.floor(Math.log(e)/Math.LN2),r=Math.floor((e/2**n-1)*0x10000000000000),i=t<<31|n+1023<<20|r/0x100000000&1048575;this._bufferBuilder.append(203),this.pack_int32(i),this.pack_int32(r%0x100000000)}pack_object(e){let t=Object.keys(e),n=t.length;if(n<=15)this.pack_uint8(128+n);else if(n<=65535)this._bufferBuilder.append(222),this.pack_uint16(n);else if(n<=0xffffffff)this._bufferBuilder.append(223),this.pack_uint32(n);else throw Error("Invalid length");let r=n=>{if(n<t.length){let i=t[n];if(e.hasOwnProperty(i)){this.pack(i);let t=this.pack(e[i]);if(t instanceof Promise)return t.then(()=>r(n+1))}return r(n+1)}};return r(0)}pack_uint8(e){this._bufferBuilder.append(e)}pack_uint16(e){this._bufferBuilder.append(e>>8),this._bufferBuilder.append(255&e)}pack_uint32(e){let t=0|e;this._bufferBuilder.append((0xff000000&t)>>>24),this._bufferBuilder.append((0xff0000&t)>>>16),this._bufferBuilder.append((65280&t)>>>8),this._bufferBuilder.append(255&t)}pack_uint64(e){let t=e/0x100000000,n=e%0x100000000;this._bufferBuilder.append((0xff000000&t)>>>24),this._bufferBuilder.append((0xff0000&t)>>>16),this._bufferBuilder.append((65280&t)>>>8),this._bufferBuilder.append(255&t),this._bufferBuilder.append((0xff000000&n)>>>24),this._bufferBuilder.append((0xff0000&n)>>>16),this._bufferBuilder.append((65280&n)>>>8),this._bufferBuilder.append(255&n)}pack_int8(e){this._bufferBuilder.append(255&e)}pack_int16(e){this._bufferBuilder.append((65280&e)>>8),this._bufferBuilder.append(255&e)}pack_int32(e){this._bufferBuilder.append(e>>>24&255),this._bufferBuilder.append((0xff0000&e)>>>16),this._bufferBuilder.append((65280&e)>>>8),this._bufferBuilder.append(255&e)}pack_int64(e){let t=Math.floor(e/0x100000000),n=e%0x100000000;this._bufferBuilder.append((0xff000000&t)>>>24),this._bufferBuilder.append((0xff0000&t)>>>16),this._bufferBuilder.append((65280&t)>>>8),this._bufferBuilder.append(255&t),this._bufferBuilder.append((0xff000000&n)>>>24),this._bufferBuilder.append((0xff0000&n)>>>16),this._bufferBuilder.append((65280&n)>>>8),this._bufferBuilder.append(255&n)}constructor(){this._bufferBuilder=new r,this._textEncoder=new TextEncoder}}"use strict";let c=!0,p=!0;function d(e,t,n){let r=e.match(t);return r&&r.length>=n&&parseInt(r[n],10)}function l(e,t,n){if(!e.RTCPeerConnection)return;let r=e.RTCPeerConnection.prototype,i=r.addEventListener;r.addEventListener=function(e,r){if(e!==t)return i.apply(this,arguments);let s=e=>{let t=n(e);t&&(r.handleEvent?r.handleEvent(t):r(t))};return this._eventMap=this._eventMap||{},this._eventMap[t]||(this._eventMap[t]=new Map),this._eventMap[t].set(r,s),i.apply(this,[e,s])};let s=r.removeEventListener;r.removeEventListener=function(e,n){if(e!==t||!this._eventMap||!this._eventMap[t]||!this._eventMap[t].has(n))return s.apply(this,arguments);let r=this._eventMap[t].get(n);return this._eventMap[t].delete(n),0===this._eventMap[t].size&&delete this._eventMap[t],0===Object.keys(this._eventMap).length&&delete this._eventMap,s.apply(this,[e,r])},Object.defineProperty(r,"on"+t,{get(){return this["_on"+t]},set(e){this["_on"+t]&&(this.removeEventListener(t,this["_on"+t]),delete this["_on"+t]),e&&this.addEventListener(t,this["_on"+t]=e)},enumerable:!0,configurable:!0})}function h(e){return"boolean"!=typeof e?Error("Argument type: "+typeof e+". Please use a boolean."):(c=e,e?"adapter.js logging disabled":"adapter.js logging enabled")}function u(e){return"boolean"!=typeof e?Error("Argument type: "+typeof e+". Please use a boolean."):(p=!e,"adapter.js deprecation warnings "+(e?"disabled":"enabled"))}function f(){"object"==typeof window&&(c||"undefined"!=typeof console&&"function"==typeof console.log&&console.log.apply(console,arguments))}function m(e,t){p&&console.warn(e+" is deprecated, please use "+t+" instead.")}function _(e){return"[object Object]"===Object.prototype.toString.call(e)}function g(e,t,n){let r=n?"outbound-rtp":"inbound-rtp",i=new Map;if(null===t)return i;let s=[];return e.forEach(e=>{"track"===e.type&&e.trackIdentifier===t.id&&s.push(e)}),s.forEach(t=>{e.forEach(n=>{n.type===r&&n.trackId===t.id&&function e(t,n,r){!n||r.has(n.id)||(r.set(n.id,n),Object.keys(n).forEach(i=>{i.endsWith("Id")?e(t,t.get(n[i]),r):i.endsWith("Ids")&&n[i].forEach(n=>{e(t,t.get(n),r)})}))}(e,n,i)})}),i}"use strict";var y={};function C(e,t){let n=e&&e.navigator;if(!n.mediaDevices)return;let r=function(e){if("object"!=typeof e||e.mandatory||e.optional)return e;let t={};return Object.keys(e).forEach(n=>{if("require"===n||"advanced"===n||"mediaSource"===n)return;let r="object"==typeof e[n]?e[n]:{ideal:e[n]};void 0!==r.exact&&"number"==typeof r.exact&&(r.min=r.max=r.exact);let i=function(e,t){return e?e+t.charAt(0).toUpperCase()+t.slice(1):"deviceId"===t?"sourceId":t};if(void 0!==r.ideal){t.optional=t.optional||[];let e={};"number"==typeof r.ideal?(e[i("min",n)]=r.ideal,t.optional.push(e),(e={})[i("max",n)]=r.ideal):e[i("",n)]=r.ideal,t.optional.push(e)}void 0!==r.exact&&"number"!=typeof r.exact?(t.mandatory=t.mandatory||{},t.mandatory[i("",n)]=r.exact):["min","max"].forEach(e=>{void 0!==r[e]&&(t.mandatory=t.mandatory||{},t.mandatory[i(e,n)]=r[e])})}),e.advanced&&(t.optional=(t.optional||[]).concat(e.advanced)),t},i=function(e,i){if(t.version>=61)return i(e);if((e=JSON.parse(JSON.stringify(e)))&&"object"==typeof e.audio){let t=function(e,t,n){t in e&&!(n in e)&&(e[n]=e[t],delete e[t])};t((e=JSON.parse(JSON.stringify(e))).audio,"autoGainControl","googAutoGainControl"),t(e.audio,"noiseSuppression","googNoiseSuppression"),e.audio=r(e.audio)}if(e&&"object"==typeof e.video){let s=e.video.facingMode;s=s&&("object"==typeof s?s:{ideal:s});let o=t.version<66;if(s&&("user"===s.exact||"environment"===s.exact||"user"===s.ideal||"environment"===s.ideal)&&!(n.mediaDevices.getSupportedConstraints&&n.mediaDevices.getSupportedConstraints().facingMode&&!o)){let t;if(delete e.video.facingMode,"environment"===s.exact||"environment"===s.ideal?t=["back","rear"]:("user"===s.exact||"user"===s.ideal)&&(t=["front"]),t)return n.mediaDevices.enumerateDevices().then(n=>{let o=(n=n.filter(e=>"videoinput"===e.kind)).find(e=>t.some(t=>e.label.toLowerCase().includes(t)));return!o&&n.length&&t.includes("back")&&(o=n[n.length-1]),o&&(e.video.deviceId=s.exact?{exact:o.deviceId}:{ideal:o.deviceId}),e.video=r(e.video),f("chrome: "+JSON.stringify(e)),i(e)})}e.video=r(e.video)}return f("chrome: "+JSON.stringify(e)),i(e)},s=function(e){return t.version>=64?e:{name:({PermissionDeniedError:"NotAllowedError",PermissionDismissedError:"NotAllowedError",InvalidStateError:"NotAllowedError",DevicesNotFoundError:"NotFoundError",ConstraintNotSatisfiedError:"OverconstrainedError",TrackStartError:"NotReadableError",MediaDeviceFailedDueToShutdown:"NotAllowedError",MediaDeviceKillSwitchOn:"NotAllowedError",TabCaptureError:"AbortError",ScreenCaptureError:"AbortError",DeviceCaptureError:"AbortError"})[e.name]||e.name,message:e.message,constraint:e.constraint||e.constraintName,toString(){return this.name+(this.message&&": ")+this.message}}};if(n.getUserMedia=(function(e,t,r){i(e,e=>{n.webkitGetUserMedia(e,t,e=>{r&&r(s(e))})})}).bind(n),n.mediaDevices.getUserMedia){let e=n.mediaDevices.getUserMedia.bind(n.mediaDevices);n.mediaDevices.getUserMedia=function(t){return i(t,t=>e(t).then(e=>{if(t.audio&&!e.getAudioTracks().length||t.video&&!e.getVideoTracks().length)throw e.getTracks().forEach(e=>{e.stop()}),new DOMException("","NotFoundError");return e},e=>Promise.reject(s(e))))}}}"use strict";function v(e){e.MediaStream=e.MediaStream||e.webkitMediaStream}function b(e){if("object"!=typeof e||!e.RTCPeerConnection||"ontrack"in e.RTCPeerConnection.prototype)l(e,"track",e=>(e.transceiver||Object.defineProperty(e,"transceiver",{value:{receiver:e.receiver}}),e));else{Object.defineProperty(e.RTCPeerConnection.prototype,"ontrack",{get(){return this._ontrack},set(e){this._ontrack&&this.removeEventListener("track",this._ontrack),this.addEventListener("track",this._ontrack=e)},enumerable:!0,configurable:!0});let t=e.RTCPeerConnection.prototype.setRemoteDescription;e.RTCPeerConnection.prototype.setRemoteDescription=function(){return this._ontrackpoly||(this._ontrackpoly=t=>{t.stream.addEventListener("addtrack",n=>{let r;r=e.RTCPeerConnection.prototype.getReceivers?this.getReceivers().find(e=>e.track&&e.track.id===n.track.id):{track:n.track};let i=new Event("track");i.track=n.track,i.receiver=r,i.transceiver={receiver:r},i.streams=[t.stream],this.dispatchEvent(i)}),t.stream.getTracks().forEach(n=>{let r;r=e.RTCPeerConnection.prototype.getReceivers?this.getReceivers().find(e=>e.track&&e.track.id===n.id):{track:n};let i=new Event("track");i.track=n,i.receiver=r,i.transceiver={receiver:r},i.streams=[t.stream],this.dispatchEvent(i)})},this.addEventListener("addstream",this._ontrackpoly)),t.apply(this,arguments)}}}function T(e){if("object"==typeof e&&e.RTCPeerConnection&&!("getSenders"in e.RTCPeerConnection.prototype)&&"createDTMFSender"in e.RTCPeerConnection.prototype){let t=function(e,t){return{track:t,get dtmf(){return void 0===this._dtmf&&("audio"===t.kind?this._dtmf=e.createDTMFSender(t):this._dtmf=null),this._dtmf},_pc:e}};if(!e.RTCPeerConnection.prototype.getSenders){e.RTCPeerConnection.prototype.getSenders=function(){return this._senders=this._senders||[],this._senders.slice()};let n=e.RTCPeerConnection.prototype.addTrack;e.RTCPeerConnection.prototype.addTrack=function(e,r){let i=n.apply(this,arguments);return i||(i=t(this,e),this._senders.push(i)),i};let r=e.RTCPeerConnection.prototype.removeTrack;e.RTCPeerConnection.prototype.removeTrack=function(e){r.apply(this,arguments);let t=this._senders.indexOf(e);-1!==t&&this._senders.splice(t,1)}}let n=e.RTCPeerConnection.prototype.addStream;e.RTCPeerConnection.prototype.addStream=function(e){this._senders=this._senders||[],n.apply(this,[e]),e.getTracks().forEach(e=>{this._senders.push(t(this,e))})};let r=e.RTCPeerConnection.prototype.removeStream;e.RTCPeerConnection.prototype.removeStream=function(e){this._senders=this._senders||[],r.apply(this,[e]),e.getTracks().forEach(e=>{let t=this._senders.find(t=>t.track===e);t&&this._senders.splice(this._senders.indexOf(t),1)})}}else if("object"==typeof e&&e.RTCPeerConnection&&"getSenders"in e.RTCPeerConnection.prototype&&"createDTMFSender"in e.RTCPeerConnection.prototype&&e.RTCRtpSender&&!("dtmf"in e.RTCRtpSender.prototype)){let t=e.RTCPeerConnection.prototype.getSenders;e.RTCPeerConnection.prototype.getSenders=function(){let e=t.apply(this,[]);return e.forEach(e=>e._pc=this),e},Object.defineProperty(e.RTCRtpSender.prototype,"dtmf",{get(){return void 0===this._dtmf&&("audio"===this.track.kind?this._dtmf=this._pc.createDTMFSender(this.track):this._dtmf=null),this._dtmf}})}}function S(e){if(!("object"==typeof e&&e.RTCPeerConnection&&e.RTCRtpSender&&e.RTCRtpReceiver))return;if(!("getStats"in e.RTCRtpSender.prototype)){let t=e.RTCPeerConnection.prototype.getSenders;t&&(e.RTCPeerConnection.prototype.getSenders=function(){let e=t.apply(this,[]);return e.forEach(e=>e._pc=this),e});let n=e.RTCPeerConnection.prototype.addTrack;n&&(e.RTCPeerConnection.prototype.addTrack=function(){let e=n.apply(this,arguments);return e._pc=this,e}),e.RTCRtpSender.prototype.getStats=function(){let e=this;return this._pc.getStats().then(t=>g(t,e.track,!0))}}if(!("getStats"in e.RTCRtpReceiver.prototype)){let t=e.RTCPeerConnection.prototype.getReceivers;t&&(e.RTCPeerConnection.prototype.getReceivers=function(){let e=t.apply(this,[]);return e.forEach(e=>e._pc=this),e}),l(e,"track",e=>(e.receiver._pc=e.srcElement,e)),e.RTCRtpReceiver.prototype.getStats=function(){let e=this;return this._pc.getStats().then(t=>g(t,e.track,!1))}}if(!("getStats"in e.RTCRtpSender.prototype&&"getStats"in e.RTCRtpReceiver.prototype))return;let t=e.RTCPeerConnection.prototype.getStats;e.RTCPeerConnection.prototype.getStats=function(){if(arguments.length>0&&arguments[0]instanceof e.MediaStreamTrack){let e,t,n,r=arguments[0];return(this.getSenders().forEach(t=>{t.track===r&&(e?n=!0:e=t)}),this.getReceivers().forEach(e=>(e.track===r&&(t?n=!0:t=e),e.track===r)),n||e&&t)?Promise.reject(new DOMException("There are more than one sender or receiver for the track.","InvalidAccessError")):e?e.getStats():t?t.getStats():Promise.reject(new DOMException("There is no sender or receiver for the track.","InvalidAccessError"))}return t.apply(this,arguments)}}function k(e){e.RTCPeerConnection.prototype.getLocalStreams=function(){return this._shimmedLocalStreams=this._shimmedLocalStreams||{},Object.keys(this._shimmedLocalStreams).map(e=>this._shimmedLocalStreams[e][0])};let t=e.RTCPeerConnection.prototype.addTrack;e.RTCPeerConnection.prototype.addTrack=function(e,n){if(!n)return t.apply(this,arguments);this._shimmedLocalStreams=this._shimmedLocalStreams||{};let r=t.apply(this,arguments);return this._shimmedLocalStreams[n.id]?-1===this._shimmedLocalStreams[n.id].indexOf(r)&&this._shimmedLocalStreams[n.id].push(r):this._shimmedLocalStreams[n.id]=[n,r],r};let n=e.RTCPeerConnection.prototype.addStream;e.RTCPeerConnection.prototype.addStream=function(e){this._shimmedLocalStreams=this._shimmedLocalStreams||{},e.getTracks().forEach(e=>{if(this.getSenders().find(t=>t.track===e))throw new DOMException("Track already exists.","InvalidAccessError")});let t=this.getSenders();n.apply(this,arguments);let r=this.getSenders().filter(e=>-1===t.indexOf(e));this._shimmedLocalStreams[e.id]=[e].concat(r)};let r=e.RTCPeerConnection.prototype.removeStream;e.RTCPeerConnection.prototype.removeStream=function(e){return this._shimmedLocalStreams=this._shimmedLocalStreams||{},delete this._shimmedLocalStreams[e.id],r.apply(this,arguments)};let i=e.RTCPeerConnection.prototype.removeTrack;e.RTCPeerConnection.prototype.removeTrack=function(e){return this._shimmedLocalStreams=this._shimmedLocalStreams||{},e&&Object.keys(this._shimmedLocalStreams).forEach(t=>{let n=this._shimmedLocalStreams[t].indexOf(e);-1!==n&&this._shimmedLocalStreams[t].splice(n,1),1===this._shimmedLocalStreams[t].length&&delete this._shimmedLocalStreams[t]}),i.apply(this,arguments)}}function R(e,t){if(!e.RTCPeerConnection)return;if(e.RTCPeerConnection.prototype.addTrack&&t.version>=65)return k(e);let n=e.RTCPeerConnection.prototype.getLocalStreams;e.RTCPeerConnection.prototype.getLocalStreams=function(){let e=n.apply(this);return this._reverseStreams=this._reverseStreams||{},e.map(e=>this._reverseStreams[e.id])};let r=e.RTCPeerConnection.prototype.addStream;e.RTCPeerConnection.prototype.addStream=function(t){if(this._streams=this._streams||{},this._reverseStreams=this._reverseStreams||{},t.getTracks().forEach(e=>{if(this.getSenders().find(t=>t.track===e))throw new DOMException("Track already exists.","InvalidAccessError")}),!this._reverseStreams[t.id]){let n=new e.MediaStream(t.getTracks());this._streams[t.id]=n,this._reverseStreams[n.id]=t,t=n}r.apply(this,[t])};let i=e.RTCPeerConnection.prototype.removeStream;function s(e,t){let n=t.sdp;return Object.keys(e._reverseStreams||[]).forEach(t=>{let r=e._reverseStreams[t],i=e._streams[r.id];n=n.replace(RegExp(i.id,"g"),r.id)}),new RTCSessionDescription({type:t.type,sdp:n})}e.RTCPeerConnection.prototype.removeStream=function(e){this._streams=this._streams||{},this._reverseStreams=this._reverseStreams||{},i.apply(this,[this._streams[e.id]||e]),delete this._reverseStreams[this._streams[e.id]?this._streams[e.id].id:e.id],delete this._streams[e.id]},e.RTCPeerConnection.prototype.addTrack=function(t,n){if("closed"===this.signalingState)throw new DOMException("The RTCPeerConnection's signalingState is 'closed'.","InvalidStateError");let r=[].slice.call(arguments,1);if(1!==r.length||!r[0].getTracks().find(e=>e===t))throw new DOMException("The adapter.js addTrack polyfill only supports a single  stream which is associated with the specified track.","NotSupportedError");if(this.getSenders().find(e=>e.track===t))throw new DOMException("Track already exists.","InvalidAccessError");this._streams=this._streams||{},this._reverseStreams=this._reverseStreams||{};let i=this._streams[n.id];if(i)i.addTrack(t),Promise.resolve().then(()=>{this.dispatchEvent(new Event("negotiationneeded"))});else{let r=new e.MediaStream([t]);this._streams[n.id]=r,this._reverseStreams[r.id]=n,this.addStream(r)}return this.getSenders().find(e=>e.track===t)},["createOffer","createAnswer"].forEach(function(t){let n=e.RTCPeerConnection.prototype[t];e.RTCPeerConnection.prototype[t]=({[t](){let e=arguments,t=arguments.length&&"function"==typeof arguments[0];return t?n.apply(this,[t=>{let n=s(this,t);e[0].apply(null,[n])},t=>{e[1]&&e[1].apply(null,t)},arguments[2]]):n.apply(this,arguments).then(e=>s(this,e))}})[t]});let o=e.RTCPeerConnection.prototype.setLocalDescription;e.RTCPeerConnection.prototype.setLocalDescription=function(){var e,t;let n;return arguments.length&&arguments[0].type?(arguments[0]=(e=this,t=arguments[0],n=t.sdp,Object.keys(e._reverseStreams||[]).forEach(t=>{let r=e._reverseStreams[t],i=e._streams[r.id];n=n.replace(RegExp(r.id,"g"),i.id)}),new RTCSessionDescription({type:t.type,sdp:n})),o.apply(this,arguments)):o.apply(this,arguments)};let a=Object.getOwnPropertyDescriptor(e.RTCPeerConnection.prototype,"localDescription");Object.defineProperty(e.RTCPeerConnection.prototype,"localDescription",{get(){let e=a.get.apply(this);return""===e.type?e:s(this,e)}}),e.RTCPeerConnection.prototype.removeTrack=function(e){let t;if("closed"===this.signalingState)throw new DOMException("The RTCPeerConnection's signalingState is 'closed'.","InvalidStateError");if(!e._pc)throw new DOMException("Argument 1 of RTCPeerConnection.removeTrack does not implement interface RTCRtpSender.","TypeError");if(e._pc!==this)throw new DOMException("Sender was not created by this connection.","InvalidAccessError");this._streams=this._streams||{},Object.keys(this._streams).forEach(n=>{this._streams[n].getTracks().find(t=>e.track===t)&&(t=this._streams[n])}),t&&(1===t.getTracks().length?this.removeStream(this._reverseStreams[t.id]):t.removeTrack(e.track),this.dispatchEvent(new Event("negotiationneeded")))}}function P(e,t){!e.RTCPeerConnection&&e.webkitRTCPeerConnection&&(e.RTCPeerConnection=e.webkitRTCPeerConnection),e.RTCPeerConnection&&t.version<53&&["setLocalDescription","setRemoteDescription","addIceCandidate"].forEach(function(t){let n=e.RTCPeerConnection.prototype[t];e.RTCPeerConnection.prototype[t]=({[t](){return arguments[0]=new("addIceCandidate"===t?e.RTCIceCandidate:e.RTCSessionDescription)(arguments[0]),n.apply(this,arguments)}})[t]})}function w(e,t){l(e,"negotiationneeded",e=>{let n=e.target;if(!(t.version<72)&&(!n.getConfiguration||"plan-b"!==n.getConfiguration().sdpSemantics)||"stable"===n.signalingState)return e})}"use strict";e(y,"shimMediaStream",()=>v),e(y,"shimOnTrack",()=>b),e(y,"shimGetSendersWithDtmf",()=>T),e(y,"shimSenderReceiverGetStats",()=>S),e(y,"shimAddTrackRemoveTrackWithNative",()=>k),e(y,"shimAddTrackRemoveTrack",()=>R),e(y,"shimPeerConnection",()=>P),e(y,"fixNegotiationNeeded",()=>w),e(y,"shimGetUserMedia",()=>C);var E={};function x(e,t){let n=e&&e.navigator,r=e&&e.MediaStreamTrack;if(n.getUserMedia=function(e,t,r){m("navigator.getUserMedia","navigator.mediaDevices.getUserMedia"),n.mediaDevices.getUserMedia(e).then(t,r)},!(t.version>55&&"autoGainControl"in n.mediaDevices.getSupportedConstraints())){let e=function(e,t,n){t in e&&!(n in e)&&(e[n]=e[t],delete e[t])},t=n.mediaDevices.getUserMedia.bind(n.mediaDevices);if(n.mediaDevices.getUserMedia=function(n){return"object"==typeof n&&"object"==typeof n.audio&&(e((n=JSON.parse(JSON.stringify(n))).audio,"autoGainControl","mozAutoGainControl"),e(n.audio,"noiseSuppression","mozNoiseSuppression")),t(n)},r&&r.prototype.getSettings){let t=r.prototype.getSettings;r.prototype.getSettings=function(){let n=t.apply(this,arguments);return e(n,"mozAutoGainControl","autoGainControl"),e(n,"mozNoiseSuppression","noiseSuppression"),n}}if(r&&r.prototype.applyConstraints){let t=r.prototype.applyConstraints;r.prototype.applyConstraints=function(n){return"audio"===this.kind&&"object"==typeof n&&(e(n=JSON.parse(JSON.stringify(n)),"autoGainControl","mozAutoGainControl"),e(n,"noiseSuppression","mozNoiseSuppression")),t.apply(this,[n])}}}}"use strict";function D(e,t){e.navigator.mediaDevices&&"getDisplayMedia"in e.navigator.mediaDevices||e.navigator.mediaDevices&&(e.navigator.mediaDevices.getDisplayMedia=function(n){if(!(n&&n.video)){let e=new DOMException("getDisplayMedia without video constraints is undefined");return e.name="NotFoundError",e.code=8,Promise.reject(e)}return!0===n.video?n.video={mediaSource:t}:n.video.mediaSource=t,e.navigator.mediaDevices.getUserMedia(n)})}"use strict";function I(e){"object"==typeof e&&e.RTCTrackEvent&&"receiver"in e.RTCTrackEvent.prototype&&!("transceiver"in e.RTCTrackEvent.prototype)&&Object.defineProperty(e.RTCTrackEvent.prototype,"transceiver",{get(){return{receiver:this.receiver}}})}function M(e,t){if("object"!=typeof e||!(e.RTCPeerConnection||e.mozRTCPeerConnection))return;!e.RTCPeerConnection&&e.mozRTCPeerConnection&&(e.RTCPeerConnection=e.mozRTCPeerConnection),t.version<53&&["setLocalDescription","setRemoteDescription","addIceCandidate"].forEach(function(t){let n=e.RTCPeerConnection.prototype[t];e.RTCPeerConnection.prototype[t]=({[t](){return arguments[0]=new("addIceCandidate"===t?e.RTCIceCandidate:e.RTCSessionDescription)(arguments[0]),n.apply(this,arguments)}})[t]});let n={inboundrtp:"inbound-rtp",outboundrtp:"outbound-rtp",candidatepair:"candidate-pair",localcandidate:"local-candidate",remotecandidate:"remote-candidate"},r=e.RTCPeerConnection.prototype.getStats;e.RTCPeerConnection.prototype.getStats=function(){let[e,i,s]=arguments;return r.apply(this,[e||null]).then(e=>{if(t.version<53&&!i)try{e.forEach(e=>{e.type=n[e.type]||e.type})}catch(t){if("TypeError"!==t.name)throw t;e.forEach((t,r)=>{e.set(r,Object.assign({},t,{type:n[t.type]||t.type}))})}return e}).then(i,s)}}function O(e){if(!("object"==typeof e&&e.RTCPeerConnection&&e.RTCRtpSender)||e.RTCRtpSender&&"getStats"in e.RTCRtpSender.prototype)return;let t=e.RTCPeerConnection.prototype.getSenders;t&&(e.RTCPeerConnection.prototype.getSenders=function(){let e=t.apply(this,[]);return e.forEach(e=>e._pc=this),e});let n=e.RTCPeerConnection.prototype.addTrack;n&&(e.RTCPeerConnection.prototype.addTrack=function(){let e=n.apply(this,arguments);return e._pc=this,e}),e.RTCRtpSender.prototype.getStats=function(){return this.track?this._pc.getStats(this.track):Promise.resolve(new Map)}}function L(e){if(!("object"==typeof e&&e.RTCPeerConnection&&e.RTCRtpSender)||e.RTCRtpSender&&"getStats"in e.RTCRtpReceiver.prototype)return;let t=e.RTCPeerConnection.prototype.getReceivers;t&&(e.RTCPeerConnection.prototype.getReceivers=function(){let e=t.apply(this,[]);return e.forEach(e=>e._pc=this),e}),l(e,"track",e=>(e.receiver._pc=e.srcElement,e)),e.RTCRtpReceiver.prototype.getStats=function(){return this._pc.getStats(this.track)}}function A(e){!e.RTCPeerConnection||"removeStream"in e.RTCPeerConnection.prototype||(e.RTCPeerConnection.prototype.removeStream=function(e){m("removeStream","removeTrack"),this.getSenders().forEach(t=>{t.track&&e.getTracks().includes(t.track)&&this.removeTrack(t)})})}function j(e){e.DataChannel&&!e.RTCDataChannel&&(e.RTCDataChannel=e.DataChannel)}function B(e){if(!("object"==typeof e&&e.RTCPeerConnection))return;let t=e.RTCPeerConnection.prototype.addTransceiver;t&&(e.RTCPeerConnection.prototype.addTransceiver=function(){this.setParametersPromises=[];let e=arguments[1]&&arguments[1].sendEncodings;void 0===e&&(e=[]);let n=(e=[...e]).length>0;n&&e.forEach(e=>{if("rid"in e&&!/^[a-z0-9]{0,16}$/i.test(e.rid))throw TypeError("Invalid RID value provided.");if("scaleResolutionDownBy"in e&&!(parseFloat(e.scaleResolutionDownBy)>=1))throw RangeError("scale_resolution_down_by must be >= 1.0");if("maxFramerate"in e&&!(parseFloat(e.maxFramerate)>=0))throw RangeError("max_framerate must be >= 0.0")});let r=t.apply(this,arguments);if(n){let{sender:t}=r,n=t.getParameters();"encodings"in n&&(1!==n.encodings.length||0!==Object.keys(n.encodings[0]).length)||(n.encodings=e,t.sendEncodings=e,this.setParametersPromises.push(t.setParameters(n).then(()=>{delete t.sendEncodings}).catch(()=>{delete t.sendEncodings})))}return r})}function U(e){if(!("object"==typeof e&&e.RTCRtpSender))return;let t=e.RTCRtpSender.prototype.getParameters;t&&(e.RTCRtpSender.prototype.getParameters=function(){let e=t.apply(this,arguments);return"encodings"in e||(e.encodings=[].concat(this.sendEncodings||[{}])),e})}function F(e){if(!("object"==typeof e&&e.RTCPeerConnection))return;let t=e.RTCPeerConnection.prototype.createOffer;e.RTCPeerConnection.prototype.createOffer=function(){return this.setParametersPromises&&this.setParametersPromises.length?Promise.all(this.setParametersPromises).then(()=>t.apply(this,arguments)).finally(()=>{this.setParametersPromises=[]}):t.apply(this,arguments)}}function N(e){if(!("object"==typeof e&&e.RTCPeerConnection))return;let t=e.RTCPeerConnection.prototype.createAnswer;e.RTCPeerConnection.prototype.createAnswer=function(){return this.setParametersPromises&&this.setParametersPromises.length?Promise.all(this.setParametersPromises).then(()=>t.apply(this,arguments)).finally(()=>{this.setParametersPromises=[]}):t.apply(this,arguments)}}"use strict";e(E,"shimOnTrack",()=>I),e(E,"shimPeerConnection",()=>M),e(E,"shimSenderGetStats",()=>O),e(E,"shimReceiverGetStats",()=>L),e(E,"shimRemoveStream",()=>A),e(E,"shimRTCDataChannel",()=>j),e(E,"shimAddTransceiver",()=>B),e(E,"shimGetParameters",()=>U),e(E,"shimCreateOffer",()=>F),e(E,"shimCreateAnswer",()=>N),e(E,"shimGetUserMedia",()=>x),e(E,"shimGetDisplayMedia",()=>D);var z={};function $(e){if("object"==typeof e&&e.RTCPeerConnection){if("getLocalStreams"in e.RTCPeerConnection.prototype||(e.RTCPeerConnection.prototype.getLocalStreams=function(){return this._localStreams||(this._localStreams=[]),this._localStreams}),!("addStream"in e.RTCPeerConnection.prototype)){let t=e.RTCPeerConnection.prototype.addTrack;e.RTCPeerConnection.prototype.addStream=function(e){this._localStreams||(this._localStreams=[]),this._localStreams.includes(e)||this._localStreams.push(e),e.getAudioTracks().forEach(n=>t.call(this,n,e)),e.getVideoTracks().forEach(n=>t.call(this,n,e))},e.RTCPeerConnection.prototype.addTrack=function(e,...n){return n&&n.forEach(e=>{this._localStreams?this._localStreams.includes(e)||this._localStreams.push(e):this._localStreams=[e]}),t.apply(this,arguments)}}"removeStream"in e.RTCPeerConnection.prototype||(e.RTCPeerConnection.prototype.removeStream=function(e){this._localStreams||(this._localStreams=[]);let t=this._localStreams.indexOf(e);if(-1===t)return;this._localStreams.splice(t,1);let n=e.getTracks();this.getSenders().forEach(e=>{n.includes(e.track)&&this.removeTrack(e)})})}}function V(e){if("object"==typeof e&&e.RTCPeerConnection&&("getRemoteStreams"in e.RTCPeerConnection.prototype||(e.RTCPeerConnection.prototype.getRemoteStreams=function(){return this._remoteStreams?this._remoteStreams:[]}),!("onaddstream"in e.RTCPeerConnection.prototype))){Object.defineProperty(e.RTCPeerConnection.prototype,"onaddstream",{get(){return this._onaddstream},set(e){this._onaddstream&&(this.removeEventListener("addstream",this._onaddstream),this.removeEventListener("track",this._onaddstreampoly)),this.addEventListener("addstream",this._onaddstream=e),this.addEventListener("track",this._onaddstreampoly=e=>{e.streams.forEach(e=>{if(this._remoteStreams||(this._remoteStreams=[]),this._remoteStreams.includes(e))return;this._remoteStreams.push(e);let t=new Event("addstream");t.stream=e,this.dispatchEvent(t)})})}});let t=e.RTCPeerConnection.prototype.setRemoteDescription;e.RTCPeerConnection.prototype.setRemoteDescription=function(){let e=this;return this._onaddstreampoly||this.addEventListener("track",this._onaddstreampoly=function(t){t.streams.forEach(t=>{if(e._remoteStreams||(e._remoteStreams=[]),e._remoteStreams.indexOf(t)>=0)return;e._remoteStreams.push(t);let n=new Event("addstream");n.stream=t,e.dispatchEvent(n)})}),t.apply(e,arguments)}}}function G(e){if("object"!=typeof e||!e.RTCPeerConnection)return;let t=e.RTCPeerConnection.prototype,n=t.createOffer,r=t.createAnswer,i=t.setLocalDescription,s=t.setRemoteDescription,o=t.addIceCandidate;t.createOffer=function(e,t){let r=arguments.length>=2?arguments[2]:arguments[0],i=n.apply(this,[r]);return t?(i.then(e,t),Promise.resolve()):i},t.createAnswer=function(e,t){let n=arguments.length>=2?arguments[2]:arguments[0],i=r.apply(this,[n]);return t?(i.then(e,t),Promise.resolve()):i};let a=function(e,t,n){let r=i.apply(this,[e]);return n?(r.then(t,n),Promise.resolve()):r};t.setLocalDescription=a,t.setRemoteDescription=a=function(e,t,n){let r=s.apply(this,[e]);return n?(r.then(t,n),Promise.resolve()):r},t.addIceCandidate=function(e,t,n){let r=o.apply(this,[e]);return n?(r.then(t,n),Promise.resolve()):r}}function J(e){let t=e&&e.navigator;if(t.mediaDevices&&t.mediaDevices.getUserMedia){let e=t.mediaDevices,n=e.getUserMedia.bind(e);t.mediaDevices.getUserMedia=e=>n(W(e))}!t.getUserMedia&&t.mediaDevices&&t.mediaDevices.getUserMedia&&(t.getUserMedia=(function(e,n,r){t.mediaDevices.getUserMedia(e).then(n,r)}).bind(t))}function W(e){return e&&void 0!==e.video?Object.assign({},e,{video:function e(t){return _(t)?Object.keys(t).reduce(function(n,r){let i=_(t[r]),s=i?e(t[r]):t[r],o=i&&!Object.keys(s).length;return void 0===s||o?n:Object.assign(n,{[r]:s})},{}):t}(e.video)}):e}function Y(e){if(!e.RTCPeerConnection)return;let t=e.RTCPeerConnection;e.RTCPeerConnection=function(e,n){if(e&&e.iceServers){let t=[];for(let n=0;n<e.iceServers.length;n++){let r=e.iceServers[n];void 0===r.urls&&r.url?(m("RTCIceServer.url","RTCIceServer.urls"),(r=JSON.parse(JSON.stringify(r))).urls=r.url,delete r.url,t.push(r)):t.push(e.iceServers[n])}e.iceServers=t}return new t(e,n)},e.RTCPeerConnection.prototype=t.prototype,"generateCertificate"in t&&Object.defineProperty(e.RTCPeerConnection,"generateCertificate",{get:()=>t.generateCertificate})}function H(e){"object"==typeof e&&e.RTCTrackEvent&&"receiver"in e.RTCTrackEvent.prototype&&!("transceiver"in e.RTCTrackEvent.prototype)&&Object.defineProperty(e.RTCTrackEvent.prototype,"transceiver",{get(){return{receiver:this.receiver}}})}function K(e){let t=e.RTCPeerConnection.prototype.createOffer;e.RTCPeerConnection.prototype.createOffer=function(e){if(e){void 0!==e.offerToReceiveAudio&&(e.offerToReceiveAudio=!!e.offerToReceiveAudio);let t=this.getTransceivers().find(e=>"audio"===e.receiver.track.kind);!1===e.offerToReceiveAudio&&t?"sendrecv"===t.direction?t.setDirection?t.setDirection("sendonly"):t.direction="sendonly":"recvonly"===t.direction&&(t.setDirection?t.setDirection("inactive"):t.direction="inactive"):!0!==e.offerToReceiveAudio||t||this.addTransceiver("audio",{direction:"recvonly"}),void 0!==e.offerToReceiveVideo&&(e.offerToReceiveVideo=!!e.offerToReceiveVideo);let n=this.getTransceivers().find(e=>"video"===e.receiver.track.kind);!1===e.offerToReceiveVideo&&n?"sendrecv"===n.direction?n.setDirection?n.setDirection("sendonly"):n.direction="sendonly":"recvonly"===n.direction&&(n.setDirection?n.setDirection("inactive"):n.direction="inactive"):!0!==e.offerToReceiveVideo||n||this.addTransceiver("video",{direction:"recvonly"})}return t.apply(this,arguments)}}function X(e){"object"!=typeof e||e.AudioContext||(e.AudioContext=e.webkitAudioContext)}e(z,"shimLocalStreamsAPI",()=>$),e(z,"shimRemoteStreamsAPI",()=>V),e(z,"shimCallbacksAPI",()=>G),e(z,"shimGetUserMedia",()=>J),e(z,"shimConstraints",()=>W),e(z,"shimRTCIceServerUrls",()=>Y),e(z,"shimTrackEventTransceiver",()=>H),e(z,"shimCreateOfferLegacy",()=>K),e(z,"shimAudioContext",()=>X);var Q={};"use strict";e(Q,"shimRTCIceCandidate",()=>ee),e(Q,"shimRTCIceCandidateRelayProtocol",()=>et),e(Q,"shimMaxMessageSize",()=>en),e(Q,"shimSendThrowTypeError",()=>er),e(Q,"shimConnectionState",()=>ei),e(Q,"removeExtmapAllowMixed",()=>es),e(Q,"shimAddIceCandidateNullOrEmpty",()=>eo),e(Q,"shimParameterlessSetLocalDescription",()=>ea);var q={};"use strict";let Z={};function ee(e){if(!e.RTCIceCandidate||e.RTCIceCandidate&&"foundation"in e.RTCIceCandidate.prototype)return;let n=e.RTCIceCandidate;e.RTCIceCandidate=function(e){if("object"==typeof e&&e.candidate&&0===e.candidate.indexOf("a=")&&((e=JSON.parse(JSON.stringify(e))).candidate=e.candidate.substring(2)),e.candidate&&e.candidate.length){let r=new n(e),i=t(q).parseCandidate(e.candidate);for(let e in i)e in r||Object.defineProperty(r,e,{value:i[e]});return r.toJSON=function(){return{candidate:r.candidate,sdpMid:r.sdpMid,sdpMLineIndex:r.sdpMLineIndex,usernameFragment:r.usernameFragment}},r}return new n(e)},e.RTCIceCandidate.prototype=n.prototype,l(e,"icecandidate",t=>(t.candidate&&Object.defineProperty(t,"candidate",{value:new e.RTCIceCandidate(t.candidate),writable:"false"}),t))}function et(e){!e.RTCIceCandidate||e.RTCIceCandidate&&"relayProtocol"in e.RTCIceCandidate.prototype||l(e,"icecandidate",e=>{if(e.candidate){let n=t(q).parseCandidate(e.candidate.candidate);"relay"===n.type&&(e.candidate.relayProtocol=({0:"tls",1:"tcp",2:"udp"})[n.priority>>24])}return e})}function en(e,n){if(!e.RTCPeerConnection)return;"sctp"in e.RTCPeerConnection.prototype||Object.defineProperty(e.RTCPeerConnection.prototype,"sctp",{get(){return void 0===this._sctp?null:this._sctp}});let r=function(e){if(!e||!e.sdp)return!1;let n=t(q).splitSections(e.sdp);return n.shift(),n.some(e=>{let n=t(q).parseMLine(e);return n&&"application"===n.kind&&-1!==n.protocol.indexOf("SCTP")})},i=function(e){let t=e.sdp.match(/mozilla...THIS_IS_SDPARTA-(\d+)/);if(null===t||t.length<2)return -1;let n=parseInt(t[1],10);return n!=n?-1:n},s=function(e){let t=65536;return"firefox"===n.browser&&(t=n.version<57?-1===e?16384:0x7ffffff5:n.version<60?57===n.version?65535:65536:0x7ffffff5),t},o=function(e,r){let i=65536;"firefox"===n.browser&&57===n.version&&(i=65535);let s=t(q).matchPrefix(e.sdp,"a=max-message-size:");return s.length>0?i=parseInt(s[0].substring(19),10):"firefox"===n.browser&&-1!==r&&(i=0x7ffffff5),i},a=e.RTCPeerConnection.prototype.setRemoteDescription;e.RTCPeerConnection.prototype.setRemoteDescription=function(){if(this._sctp=null,"chrome"===n.browser&&n.version>=76){let{sdpSemantics:e}=this.getConfiguration();"plan-b"===e&&Object.defineProperty(this,"sctp",{get(){return void 0===this._sctp?null:this._sctp},enumerable:!0,configurable:!0})}if(r(arguments[0])){let e,t=i(arguments[0]),n=s(t),r=o(arguments[0],t);e=0===n&&0===r?Number.POSITIVE_INFINITY:0===n||0===r?Math.max(n,r):Math.min(n,r);let a={};Object.defineProperty(a,"maxMessageSize",{get:()=>e}),this._sctp=a}return a.apply(this,arguments)}}function er(e){if(!(e.RTCPeerConnection&&"createDataChannel"in e.RTCPeerConnection.prototype))return;function t(e,t){let n=e.send;e.send=function(){let r=arguments[0],i=r.length||r.size||r.byteLength;if("open"===e.readyState&&t.sctp&&i>t.sctp.maxMessageSize)throw TypeError("Message too large (can send a maximum of "+t.sctp.maxMessageSize+" bytes)");return n.apply(e,arguments)}}let n=e.RTCPeerConnection.prototype.createDataChannel;e.RTCPeerConnection.prototype.createDataChannel=function(){let e=n.apply(this,arguments);return t(e,this),e},l(e,"datachannel",e=>(t(e.channel,e.target),e))}function ei(e){if(!e.RTCPeerConnection||"connectionState"in e.RTCPeerConnection.prototype)return;let t=e.RTCPeerConnection.prototype;Object.defineProperty(t,"connectionState",{get(){return({completed:"connected",checking:"connecting"})[this.iceConnectionState]||this.iceConnectionState},enumerable:!0,configurable:!0}),Object.defineProperty(t,"onconnectionstatechange",{get(){return this._onconnectionstatechange||null},set(e){this._onconnectionstatechange&&(this.removeEventListener("connectionstatechange",this._onconnectionstatechange),delete this._onconnectionstatechange),e&&this.addEventListener("connectionstatechange",this._onconnectionstatechange=e)},enumerable:!0,configurable:!0}),["setLocalDescription","setRemoteDescription"].forEach(e=>{let n=t[e];t[e]=function(){return this._connectionstatechangepoly||(this._connectionstatechangepoly=e=>{let t=e.target;if(t._lastConnectionState!==t.connectionState){t._lastConnectionState=t.connectionState;let n=new Event("connectionstatechange",e);t.dispatchEvent(n)}return e},this.addEventListener("iceconnectionstatechange",this._connectionstatechangepoly)),n.apply(this,arguments)}})}function es(e,t){if(!e.RTCPeerConnection||"chrome"===t.browser&&t.version>=71||"safari"===t.browser&&t.version>=605)return;let n=e.RTCPeerConnection.prototype.setRemoteDescription;e.RTCPeerConnection.prototype.setRemoteDescription=function(t){if(t&&t.sdp&&-1!==t.sdp.indexOf("\na=extmap-allow-mixed")){let n=t.sdp.split("\n").filter(e=>"a=extmap-allow-mixed"!==e.trim()).join("\n");e.RTCSessionDescription&&t instanceof e.RTCSessionDescription?arguments[0]=new e.RTCSessionDescription({type:t.type,sdp:n}):t.sdp=n}return n.apply(this,arguments)}}function eo(e,t){if(!(e.RTCPeerConnection&&e.RTCPeerConnection.prototype))return;let n=e.RTCPeerConnection.prototype.addIceCandidate;n&&0!==n.length&&(e.RTCPeerConnection.prototype.addIceCandidate=function(){return arguments[0]?("chrome"===t.browser&&t.version<78||"firefox"===t.browser&&t.version<68||"safari"===t.browser)&&arguments[0]&&""===arguments[0].candidate?Promise.resolve():n.apply(this,arguments):(arguments[1]&&arguments[1].apply(null),Promise.resolve())})}function ea(e,t){if(!(e.RTCPeerConnection&&e.RTCPeerConnection.prototype))return;let n=e.RTCPeerConnection.prototype.setLocalDescription;n&&0!==n.length&&(e.RTCPeerConnection.prototype.setLocalDescription=function(){let e=arguments[0]||{};if("object"!=typeof e||e.type&&e.sdp)return n.apply(this,arguments);if(!(e={type:e.type,sdp:e.sdp}).type)switch(this.signalingState){case"stable":case"have-local-offer":case"have-remote-pranswer":e.type="offer";break;default:e.type="answer"}return e.sdp||"offer"!==e.type&&"answer"!==e.type?n.apply(this,[e]):("offer"===e.type?this.createOffer:this.createAnswer).apply(this).then(e=>n.apply(this,[e]))})}"use strict";Z.generateIdentifier=function(){return Math.random().toString(36).substring(2,12)},Z.localCName=Z.generateIdentifier(),Z.splitLines=function(e){return e.trim().split("\n").map(e=>e.trim())},Z.splitSections=function(e){return e.split("\nm=").map((e,t)=>(t>0?"m="+e:e).trim()+"\r\n")},Z.getDescription=function(e){let t=Z.splitSections(e);return t&&t[0]},Z.getMediaSections=function(e){let t=Z.splitSections(e);return t.shift(),t},Z.matchPrefix=function(e,t){return Z.splitLines(e).filter(e=>0===e.indexOf(t))},Z.parseCandidate=function(e){let t,n={foundation:(t=0===e.indexOf("a=candidate:")?e.substring(12).split(" "):e.substring(10).split(" "))[0],component:{1:"rtp",2:"rtcp"}[t[1]]||t[1],protocol:t[2].toLowerCase(),priority:parseInt(t[3],10),ip:t[4],address:t[4],port:parseInt(t[5],10),type:t[7]};for(let e=8;e<t.length;e+=2)switch(t[e]){case"raddr":n.relatedAddress=t[e+1];break;case"rport":n.relatedPort=parseInt(t[e+1],10);break;case"tcptype":n.tcpType=t[e+1];break;case"ufrag":n.ufrag=t[e+1],n.usernameFragment=t[e+1];break;default:void 0===n[t[e]]&&(n[t[e]]=t[e+1])}return n},Z.writeCandidate=function(e){let t=[];t.push(e.foundation);let n=e.component;"rtp"===n?t.push(1):"rtcp"===n?t.push(2):t.push(n),t.push(e.protocol.toUpperCase()),t.push(e.priority),t.push(e.address||e.ip),t.push(e.port);let r=e.type;return t.push("typ"),t.push(r),"host"!==r&&e.relatedAddress&&e.relatedPort&&(t.push("raddr"),t.push(e.relatedAddress),t.push("rport"),t.push(e.relatedPort)),e.tcpType&&"tcp"===e.protocol.toLowerCase()&&(t.push("tcptype"),t.push(e.tcpType)),(e.usernameFragment||e.ufrag)&&(t.push("ufrag"),t.push(e.usernameFragment||e.ufrag)),"candidate:"+t.join(" ")},Z.parseIceOptions=function(e){return e.substring(14).split(" ")},Z.parseRtpMap=function(e){let t=e.substring(9).split(" "),n={payloadType:parseInt(t.shift(),10)};return n.name=(t=t[0].split("/"))[0],n.clockRate=parseInt(t[1],10),n.channels=3===t.length?parseInt(t[2],10):1,n.numChannels=n.channels,n},Z.writeRtpMap=function(e){let t=e.payloadType;void 0!==e.preferredPayloadType&&(t=e.preferredPayloadType);let n=e.channels||e.numChannels||1;return"a=rtpmap:"+t+" "+e.name+"/"+e.clockRate+(1!==n?"/"+n:"")+"\r\n"},Z.parseExtmap=function(e){let t=e.substring(9).split(" ");return{id:parseInt(t[0],10),direction:t[0].indexOf("/")>0?t[0].split("/")[1]:"sendrecv",uri:t[1],attributes:t.slice(2).join(" ")}},Z.writeExtmap=function(e){return"a=extmap:"+(e.id||e.preferredId)+(e.direction&&"sendrecv"!==e.direction?"/"+e.direction:"")+" "+e.uri+(e.attributes?" "+e.attributes:"")+"\r\n"},Z.parseFmtp=function(e){let t,n={},r=e.substring(e.indexOf(" ")+1).split(";");for(let e=0;e<r.length;e++)n[(t=r[e].trim().split("="))[0].trim()]=t[1];return n},Z.writeFmtp=function(e){let t="",n=e.payloadType;if(void 0!==e.preferredPayloadType&&(n=e.preferredPayloadType),e.parameters&&Object.keys(e.parameters).length){let r=[];Object.keys(e.parameters).forEach(t=>{void 0!==e.parameters[t]?r.push(t+"="+e.parameters[t]):r.push(t)}),t+="a=fmtp:"+n+" "+r.join(";")+"\r\n"}return t},Z.parseRtcpFb=function(e){let t=e.substring(e.indexOf(" ")+1).split(" ");return{type:t.shift(),parameter:t.join(" ")}},Z.writeRtcpFb=function(e){let t="",n=e.payloadType;return void 0!==e.preferredPayloadType&&(n=e.preferredPayloadType),e.rtcpFeedback&&e.rtcpFeedback.length&&e.rtcpFeedback.forEach(e=>{t+="a=rtcp-fb:"+n+" "+e.type+(e.parameter&&e.parameter.length?" "+e.parameter:"")+"\r\n"}),t},Z.parseSsrcMedia=function(e){let t=e.indexOf(" "),n={ssrc:parseInt(e.substring(7,t),10)},r=e.indexOf(":",t);return r>-1?(n.attribute=e.substring(t+1,r),n.value=e.substring(r+1)):n.attribute=e.substring(t+1),n},Z.parseSsrcGroup=function(e){let t=e.substring(13).split(" ");return{semantics:t.shift(),ssrcs:t.map(e=>parseInt(e,10))}},Z.getMid=function(e){let t=Z.matchPrefix(e,"a=mid:")[0];if(t)return t.substring(6)},Z.parseFingerprint=function(e){let t=e.substring(14).split(" ");return{algorithm:t[0].toLowerCase(),value:t[1].toUpperCase()}},Z.getDtlsParameters=function(e,t){return{role:"auto",fingerprints:Z.matchPrefix(e+t,"a=fingerprint:").map(Z.parseFingerprint)}},Z.writeDtlsParameters=function(e,t){let n="a=setup:"+t+"\r\n";return e.fingerprints.forEach(e=>{n+="a=fingerprint:"+e.algorithm+" "+e.value+"\r\n"}),n},Z.parseCryptoLine=function(e){let t=e.substring(9).split(" ");return{tag:parseInt(t[0],10),cryptoSuite:t[1],keyParams:t[2],sessionParams:t.slice(3)}},Z.writeCryptoLine=function(e){return"a=crypto:"+e.tag+" "+e.cryptoSuite+" "+("object"==typeof e.keyParams?Z.writeCryptoKeyParams(e.keyParams):e.keyParams)+(e.sessionParams?" "+e.sessionParams.join(" "):"")+"\r\n"},Z.parseCryptoKeyParams=function(e){if(0!==e.indexOf("inline:"))return null;let t=e.substring(7).split("|");return{keyMethod:"inline",keySalt:t[0],lifeTime:t[1],mkiValue:t[2]?t[2].split(":")[0]:void 0,mkiLength:t[2]?t[2].split(":")[1]:void 0}},Z.writeCryptoKeyParams=function(e){return e.keyMethod+":"+e.keySalt+(e.lifeTime?"|"+e.lifeTime:"")+(e.mkiValue&&e.mkiLength?"|"+e.mkiValue+":"+e.mkiLength:"")},Z.getCryptoParameters=function(e,t){return Z.matchPrefix(e+t,"a=crypto:").map(Z.parseCryptoLine)},Z.getIceParameters=function(e,t){let n=Z.matchPrefix(e+t,"a=ice-ufrag:")[0],r=Z.matchPrefix(e+t,"a=ice-pwd:")[0];return n&&r?{usernameFragment:n.substring(12),password:r.substring(10)}:null},Z.writeIceParameters=function(e){let t="a=ice-ufrag:"+e.usernameFragment+"\r\na=ice-pwd:"+e.password+"\r\n";return e.iceLite&&(t+="a=ice-lite\r\n"),t},Z.parseRtpParameters=function(e){let t={codecs:[],headerExtensions:[],fecMechanisms:[],rtcp:[]},n=Z.splitLines(e)[0].split(" ");t.profile=n[2];for(let r=3;r<n.length;r++){let i=n[r],s=Z.matchPrefix(e,"a=rtpmap:"+i+" ")[0];if(s){let n=Z.parseRtpMap(s),r=Z.matchPrefix(e,"a=fmtp:"+i+" ");switch(n.parameters=r.length?Z.parseFmtp(r[0]):{},n.rtcpFeedback=Z.matchPrefix(e,"a=rtcp-fb:"+i+" ").map(Z.parseRtcpFb),t.codecs.push(n),n.name.toUpperCase()){case"RED":case"ULPFEC":t.fecMechanisms.push(n.name.toUpperCase())}}}Z.matchPrefix(e,"a=extmap:").forEach(e=>{t.headerExtensions.push(Z.parseExtmap(e))});let r=Z.matchPrefix(e,"a=rtcp-fb:* ").map(Z.parseRtcpFb);return t.codecs.forEach(e=>{r.forEach(t=>{e.rtcpFeedback.find(e=>e.type===t.type&&e.parameter===t.parameter)||e.rtcpFeedback.push(t)})}),t},Z.writeRtpDescription=function(e,t){let n="";n+="m="+e+" ",n+=t.codecs.length>0?"9":"0",n+=" "+(t.profile||"UDP/TLS/RTP/SAVPF")+" ",n+=t.codecs.map(e=>void 0!==e.preferredPayloadType?e.preferredPayloadType:e.payloadType).join(" ")+"\r\n",n+="c=IN IP4 0.0.0.0\r\n",n+="a=rtcp:9 IN IP4 0.0.0.0\r\n",t.codecs.forEach(e=>{n+=Z.writeRtpMap(e),n+=Z.writeFmtp(e),n+=Z.writeRtcpFb(e)});let r=0;return t.codecs.forEach(e=>{e.maxptime>r&&(r=e.maxptime)}),r>0&&(n+="a=maxptime:"+r+"\r\n"),t.headerExtensions&&t.headerExtensions.forEach(e=>{n+=Z.writeExtmap(e)}),n},Z.parseRtpEncodingParameters=function(e){let t,n=[],r=Z.parseRtpParameters(e),i=-1!==r.fecMechanisms.indexOf("RED"),s=-1!==r.fecMechanisms.indexOf("ULPFEC"),o=Z.matchPrefix(e,"a=ssrc:").map(e=>Z.parseSsrcMedia(e)).filter(e=>"cname"===e.attribute),a=o.length>0&&o[0].ssrc,c=Z.matchPrefix(e,"a=ssrc-group:FID").map(e=>e.substring(17).split(" ").map(e=>parseInt(e,10)));c.length>0&&c[0].length>1&&c[0][0]===a&&(t=c[0][1]),r.codecs.forEach(e=>{if("RTX"===e.name.toUpperCase()&&e.parameters.apt){let r={ssrc:a,codecPayloadType:parseInt(e.parameters.apt,10)};a&&t&&(r.rtx={ssrc:t}),n.push(r),i&&((r=JSON.parse(JSON.stringify(r))).fec={ssrc:a,mechanism:s?"red+ulpfec":"red"},n.push(r))}}),0===n.length&&a&&n.push({ssrc:a});let p=Z.matchPrefix(e,"b=");return p.length&&(p=0===p[0].indexOf("b=TIAS:")?parseInt(p[0].substring(7),10):0===p[0].indexOf("b=AS:")?950*parseInt(p[0].substring(5),10)-16e3:void 0,n.forEach(e=>{e.maxBitrate=p})),n},Z.parseRtcpParameters=function(e){let t={},n=Z.matchPrefix(e,"a=ssrc:").map(e=>Z.parseSsrcMedia(e)).filter(e=>"cname"===e.attribute)[0];n&&(t.cname=n.value,t.ssrc=n.ssrc);let r=Z.matchPrefix(e,"a=rtcp-rsize");return t.reducedSize=r.length>0,t.compound=0===r.length,t.mux=Z.matchPrefix(e,"a=rtcp-mux").length>0,t},Z.writeRtcpParameters=function(e){let t="";return e.reducedSize&&(t+="a=rtcp-rsize\r\n"),e.mux&&(t+="a=rtcp-mux\r\n"),void 0!==e.ssrc&&e.cname&&(t+="a=ssrc:"+e.ssrc+" cname:"+e.cname+"\r\n"),t},Z.parseMsid=function(e){let t,n=Z.matchPrefix(e,"a=msid:");if(1===n.length)return{stream:(t=n[0].substring(7).split(" "))[0],track:t[1]};let r=Z.matchPrefix(e,"a=ssrc:").map(e=>Z.parseSsrcMedia(e)).filter(e=>"msid"===e.attribute);if(r.length>0)return{stream:(t=r[0].value.split(" "))[0],track:t[1]}},Z.parseSctpDescription=function(e){let t,n=Z.parseMLine(e),r=Z.matchPrefix(e,"a=max-message-size:");r.length>0&&(t=parseInt(r[0].substring(19),10)),isNaN(t)&&(t=65536);let i=Z.matchPrefix(e,"a=sctp-port:");if(i.length>0)return{port:parseInt(i[0].substring(12),10),protocol:n.fmt,maxMessageSize:t};let s=Z.matchPrefix(e,"a=sctpmap:");if(s.length>0){let e=s[0].substring(10).split(" ");return{port:parseInt(e[0],10),protocol:e[1],maxMessageSize:t}}},Z.writeSctpDescription=function(e,t){let n=[];return n="DTLS/SCTP"!==e.protocol?["m="+e.kind+" 9 "+e.protocol+" "+t.protocol+"\r\n","c=IN IP4 0.0.0.0\r\n","a=sctp-port:"+t.port+"\r\n"]:["m="+e.kind+" 9 "+e.protocol+" "+t.port+"\r\n","c=IN IP4 0.0.0.0\r\n","a=sctpmap:"+t.port+" "+t.protocol+" 65535\r\n"],void 0!==t.maxMessageSize&&n.push("a=max-message-size:"+t.maxMessageSize+"\r\n"),n.join("")},Z.generateSessionId=function(){return Math.random().toString().substr(2,22)},Z.writeSessionBoilerplate=function(e,t,n){return"v=0\r\no="+(n||"thisisadapterortc")+" "+(e||Z.generateSessionId())+" "+(void 0!==t?t:2)+" IN IP4 127.0.0.1\r\ns=-\r\nt=0 0\r\n"},Z.getDirection=function(e,t){let n=Z.splitLines(e);for(let e=0;e<n.length;e++)switch(n[e]){case"a=sendrecv":case"a=sendonly":case"a=recvonly":case"a=inactive":return n[e].substring(2)}return t?Z.getDirection(t):"sendrecv"},Z.getKind=function(e){return Z.splitLines(e)[0].split(" ")[0].substring(2)},Z.isRejected=function(e){return"0"===e.split(" ",2)[1]},Z.parseMLine=function(e){let t=Z.splitLines(e)[0].substring(2).split(" ");return{kind:t[0],port:parseInt(t[1],10),protocol:t[2],fmt:t.slice(3).join(" ")}},Z.parseOLine=function(e){let t=Z.matchPrefix(e,"o=")[0].substring(2).split(" ");return{username:t[0],sessionId:t[1],sessionVersion:parseInt(t[2],10),netType:t[3],addressType:t[4],address:t[5]}},Z.isValidSDP=function(e){if("string"!=typeof e||0===e.length)return!1;let t=Z.splitLines(e);for(let e=0;e<t.length;e++)if(t[e].length<2||"="!==t[e].charAt(1))return!1;return!0},q=Z;let ec=function({window:e}={},t={shimChrome:!0,shimFirefox:!0,shimSafari:!0}){let n=function(e){let t={browser:null,version:null};if(void 0===e||!e.navigator||!e.navigator.userAgent)return t.browser="Not a browser.",t;let{navigator:n}=e;if(n.userAgentData&&n.userAgentData.brands){let e=n.userAgentData.brands.find(e=>"Chromium"===e.brand);if(e)return{browser:"chrome",version:parseInt(e.version,10)}}return n.mozGetUserMedia?(t.browser="firefox",t.version=d(n.userAgent,/Firefox\/(\d+)\./,1)):n.webkitGetUserMedia||!1===e.isSecureContext&&e.webkitRTCPeerConnection?(t.browser="chrome",t.version=d(n.userAgent,/Chrom(e|ium)\/(\d+)\./,2)):e.RTCPeerConnection&&n.userAgent.match(/AppleWebKit\/(\d+)\./)?(t.browser="safari",t.version=d(n.userAgent,/AppleWebKit\/(\d+)\./,1),t.supportsUnifiedPlan=e.RTCRtpTransceiver&&"currentDirection"in e.RTCRtpTransceiver.prototype):t.browser="Not a supported browser.",t}(e),r={browserDetails:n,commonShim:Q,extractVersion:d,disableLog:h,disableWarnings:u,sdp:q};switch(n.browser){case"chrome":if(!y||!y.shimPeerConnection||!t.shimChrome){f("Chrome shim is not included in this adapter release.");break}if(null===n.version){f("Chrome shim can not determine version, not shimming.");break}f("adapter.js shimming chrome."),r.browserShim=y,eo(e,n),ea(e,n),y.shimGetUserMedia(e,n),y.shimMediaStream(e,n),y.shimPeerConnection(e,n),y.shimOnTrack(e,n),y.shimAddTrackRemoveTrack(e,n),y.shimGetSendersWithDtmf(e,n),y.shimSenderReceiverGetStats(e,n),y.fixNegotiationNeeded(e,n),ee(e,n),et(e,n),ei(e,n),en(e,n),er(e,n),es(e,n);break;case"firefox":if(!E||!E.shimPeerConnection||!t.shimFirefox){f("Firefox shim is not included in this adapter release.");break}f("adapter.js shimming firefox."),r.browserShim=E,eo(e,n),ea(e,n),E.shimGetUserMedia(e,n),E.shimPeerConnection(e,n),E.shimOnTrack(e,n),E.shimRemoveStream(e,n),E.shimSenderGetStats(e,n),E.shimReceiverGetStats(e,n),E.shimRTCDataChannel(e,n),E.shimAddTransceiver(e,n),E.shimGetParameters(e,n),E.shimCreateOffer(e,n),E.shimCreateAnswer(e,n),ee(e,n),ei(e,n),en(e,n),er(e,n);break;case"safari":if(!z||!t.shimSafari){f("Safari shim is not included in this adapter release.");break}f("adapter.js shimming safari."),r.browserShim=z,eo(e,n),ea(e,n),z.shimRTCIceServerUrls(e,n),z.shimCreateOfferLegacy(e,n),z.shimCallbacksAPI(e,n),z.shimLocalStreamsAPI(e,n),z.shimRemoteStreamsAPI(e,n),z.shimTrackEventTransceiver(e,n),z.shimGetUserMedia(e,n),z.shimAudioContext(e,n),ee(e,n),et(e,n),en(e,n),er(e,n),es(e,n);break;default:f("Unsupported browser!")}return r}({window:"undefined"==typeof window?void 0:window}),ep=ec.default||ec,ed=new class{isWebRTCSupported(){return"undefined"!=typeof RTCPeerConnection}isBrowserSupported(){let e=this.getBrowser(),t=this.getVersion();return!!this.supportedBrowsers.includes(e)&&("chrome"===e?t>=this.minChromeVersion:"firefox"===e?t>=this.minFirefoxVersion:"safari"===e&&!this.isIOS&&t>=this.minSafariVersion)}getBrowser(){return ep.browserDetails.browser}getVersion(){return ep.browserDetails.version||0}isUnifiedPlanSupported(){let e,t=this.getBrowser(),n=ep.browserDetails.version||0;if("chrome"===t&&n<this.minChromeVersion)return!1;if("firefox"===t&&n>=this.minFirefoxVersion)return!0;if(!window.RTCRtpTransceiver||!("currentDirection"in RTCRtpTransceiver.prototype))return!1;let r=!1;try{(e=new RTCPeerConnection).addTransceiver("audio"),r=!0}catch(e){}finally{e&&e.close()}return r}toString(){return`Supports:
@@ -3375,6 +3474,25 @@ window.I18N_EN = [
 ["📖 Tutorial","📖 Tutorial"],
 ["‹ Portada","‹ Title screen"],
 ["Portada","Title screen"],
+["Juego","Game"],
+["Mapa y jugadores", "Map and players"],
+["Ajustes", "Settings"],
+["Tu juego", "Your game"],
+["Cambiar juego", "Change game"],
+["Clásico con reglas extra", "Classic with extra rules"],
+["La misma isla del Clásico, con algo nuevo que aprender.", "The same Classic island, with something new to learn."],
+["Historias y aventuras", "Stories and adventures"],
+["Mapas grandes con tesoros, dragones y tierras por descubrir.", "Big maps with treasures, dragons and lands to discover."],
+["Una historia en cuatro capítulos.", "A story in four chapters."],
+["Una historia en tres capítulos, todos contra el juego.", "A story in three chapters, everyone against the game."],
+["Mapa o escenario", "Map or scenario"],
+["Elige mapa o escenario", "Choose a map or scenario"],
+["Elegir entre {0} ›", "Choose from {0} ›"],
+["Cambiar ›", "Change ›"],
+["Rápidos y de cartas", "Quick and card games"],
+["Otros mundos", "Other worlds"],
+["Buscar juego o escenario", "Search game or scenario"],
+["Construye barcos, descubre islas y cuídate del pirata. 3 a 6 jugadores.", "Build ships, discover islands and watch out for the pirate. 3 to 6 players."],
 ["Modalidad y jugadores","Mode and players"],
 ["Mapa y reglas","Map and rules"],
 ["Modalidad","Mode"],
@@ -3451,6 +3569,13 @@ window.I18N_EN = [
 ["un poblado","a settlement"],
 ["una carretera junto a tu poblado","a road next to your settlement"],
 ["{0}: arroja los dados para ver quién parte","{0}: roll the dice to see who goes first"],
+["{0}: arroja los dados (o juega una carta)","{0}: roll the dice (or play a card)"],
+["{0}: arroja los dados","{0}: roll the dice"],
+["Ver quién parte","Roll to see who starts"],
+["Elige en el mapa","Choose on the map"],
+["Falta tu decisión","Your decision is needed"],
+["🏆 ¡Ganaste!","🏆 You won!"],
+["Toca lo que ofreces y lo que pides para activar los botones.","Tap what you offer and what you want to enable the buttons."],
 ["{0}: tira los dados (o juega una carta)","{0}: roll the dice (or play a card)"],
 ["{0}: tira los dados","{0}: roll the dice"],
 ["(o juega una carta)","(or play a card)"],
@@ -13171,7 +13296,7 @@ window.Sprites = (function () {
   function broadcastLobby() {
     if (N.started) return;
     const all = Object.entries(N.conns).concat(N.watchers.map((c) => [-1, c]));
-    for (const [i, c] of all) c.open && c.send({ t: 'lobby', code: N.code, you: +i, info: roomInfo(), left: N.azar && window.Azar ? window.Azar.left() : null, seats: N.lobby.seats.map((s) => ({ name: s.name, color: s.color, kind: s.kind, on: s.kind !== 'remote' || !!N.conns[s.i] })), mode: N.lobby.cfg.mode, build: BUILD(), proto: PROTO });
+    for (const [i, c] of all) c.open && c.send({ t: 'lobby', code: N.code, you: +i, info: roomInfo(), left: N.azar && window.Azar ? window.Azar.left() : null, seats: N.lobby.seats.map((s) => ({ name: s.name, color: s.color, kind: s.kind, on: s.kind !== 'remote' || !!N.conns[s.i] })), mode: N.lobby.cfg.mode, scen: (N.lobby.cfg.extra || {}).scen, build: BUILD(), proto: PROTO });
   }
 
   N.broadcastLobby = broadcastLobby;
@@ -13475,7 +13600,7 @@ window.Sprites = (function () {
     const empty = seats.filter((s) => s.kind === 'remote' && !s.on).length;
     if (N.azar && window.Azar) { window.Azar.lobby(card, seatRows(seats, N.seat), empty); bindColor(N.seat, true); return; }
     card(`<div class="logo">Sala <b>online</b></div>
-      <p class="tag">${{ mach: 'Machinationes', ck: 'Ciudades y Caballeros' }[L.cfg.mode] || (window.ModeUI && ModeUI[L.cfg.mode] || { name: 'Clásico' }).name} · ${ready ? 'comparte este código con tus amigos' : 'abriendo la sala…'}</p>
+      <p class="tag">${{ mach: 'Machinationes', ck: 'Ciudades y Caballeros' }[L.cfg.mode] || window.gameName(L.cfg.mode, (L.cfg.extra || {}).scen)} · ${ready ? 'comparte este código con tus amigos' : 'abriendo la sala…'}</p>
       <div class="roomcode" title="Código de la sala">${ready ? N.code : '·····'}</div>
       <div class="btns center"><button id="n-copy" ${ready ? '' : 'disabled'}>Copiar código</button></div>
       <p class="hint">Tus amigos abren el juego, escriben el código y tocan <b>Unirse</b>. Quien solo quiera ver la partida toca <b>👁 Mirar</b>.</p>
@@ -13494,7 +13619,7 @@ window.Sprites = (function () {
   function renderClientLobby(m) {
     if (N.started) return;
     const inf = m.info || {};
-    card(`<div class="logo">${N.azar ? 'Rivales <b>al azar</b>' : `Sala <b>${esc(m.code)}</b>`}</div><p class="tag">${{ mach: 'Machinationes', ck: 'Ciudades y Caballeros' }[m.mode] || (window.ModeUI && ModeUI[m.mode] || { name: 'Clásico' }).name} · ${N.azar ? '<span id="az-cd">esperando rivales</span>' : 'esperando a que el anfitrión empiece la partida'}</p>
+    card(`<div class="logo">${N.azar ? 'Rivales <b>al azar</b>' : `Sala <b>${esc(m.code)}</b>`}</div><p class="tag">${{ mach: 'Machinationes', ck: 'Ciudades y Caballeros' }[m.mode] || window.gameName(m.mode, m.scen)} · ${N.azar ? '<span id="az-cd">esperando rivales</span>' : 'esperando a que el anfitrión empiece la partida'}</p>
       ${N.watch ? '<p class="hint adm">👁 Entraste como <b>espectador</b>: verás el mapa y los tableros personales, sin las manos.</p>' : ''}${inf.admin ? '<p class="hint adm">🛡 Esta partida tiene un <b>Admin</b> que no juega y puede ver las manos de todos.</p>' : ''}
       <h3>Asientos</h3>${seatRows(m.seats, m.you)}${watchLine(inf.watchers)}${N.watch ? '' : '<p class="hint">Toca un color para elegir el tuyo.</p>'}<div class="spinner"></div><div class="btns"><button id="n-cancel">Salir de la sala</button></div>`);
     $('#n-cancel').onclick = () => N.leave(true);
@@ -13585,10 +13710,10 @@ window.Sprites = (function () {
   // ---------------- pantallas ----------------
   function open(nm) {
     name = String(nm || '').slice(0, 14);
-    try { const v = localStorage.getItem('isla.lastMode'); mode = ['base', 'ck'].includes(v) || (window.ModeUI || {})[v] ? v : 'mach'; } catch (e) { /* sin almacenamiento */ }
+    try { const v = localStorage.getItem('isla.lastMode'); mode = ['base', 'ck'].includes(v) || (window.ModeUI || {})[v] ? window.hostOf(v) : 'mach'; } catch (e) { /* sin almacenamiento */ }
     N.netCard(`<div class="logo">Rivales <b>al azar</b></div>
       <p class="tag">Te juntamos con quien esté buscando partida en este momento.</p>
-      <div class="modes az-modes">${[['mach', 'Machinationes'], ['ck', 'Ciudades y Caballeros'], ...Object.values(window.ModeUI || {}).map((x) => [x.id, x.name]), ['base', 'Clásico']].map(([v, t]) => `<label class="mode"><input type="radio" name="azmode" value="${v}" ${v === mode ? 'checked' : ''}><b>${t}</b></label>`).join('')}</div>
+      <div class="modes az-modes">${[['mach', 'Machinationes'], ['ck', 'Ciudades y Caballeros'], ...Object.values(window.ModeUI || {}).filter((x) => window.hostOf(x.id) === x.id).map((x) => [x.id, x.name]), ['base', 'Clásico']].map(([v, t]) => `<label class="mode"><input type="radio" name="azmode" value="${v}" ${v === mode ? 'checked' : ''}><b>${t}</b></label>`).join('')}</div>
       <ul class="hint az-rules"><li>Mesa de 4 jugadores, a 10 puntos (Ciudades y Caballeros, a 13; Navegantes, a 14 en Rumbo a nuevas costas; Piratas y Exploradores, a 12 en Guaridas piratas) y con 60 minutos en total. La partida empieza ${WAIT} segundos después de que lleguen 2 personas, o antes si se llena.</li><li>Rivals es para 2: empieza apenas llega tu rival.</li><li>Los asientos que falten los juegan bots.</li><li>El chat es solo de frases rápidas.</li><li>La conexión es directa entre los equipos de los jugadores. Verán tu nombre y tu tarjeta.</li></ul>
       <div class="btns"><button id="az-back">‹ Volver</button><button class="primary" id="az-go">Buscar partida</button></div>`);
     $('#az-back').onclick = cancel;
@@ -14149,6 +14274,7 @@ window.Sprites = (function () {
       </div>
       <div class="tacts"><button id="t-bank" ${c.noBank ? 'style="display:none"' : ''} ${plan ? '' : 'disabled'} title="${plan ? `Das ${plan.ratio * plan.k} y recibes ${plan.k}` : 'Para el banco: ofrece una sola clase de recurso en múltiplos de tu tasa (sin ❓)'}">🏦 Cambiar con el banco</button>
       ${c.bankOnly ? '' : `<button class="primary" id="t-all" ${giveN && want && has && ruleFits ? '' : 'disabled'} title="${giveN && want && !ruleFits ? 'Tu razón de intercambio por ideología no permite esta oferta con nadie' : 'La misma invitación para todos; cada uno decide'}">📣 Ofrecer a todos</button>`}<button id="t-clear">Limpiar</button></div>
+      ${giveN && want ? '' : '<p class="tmsg thint">Toca lo que ofreces y lo que pides para activar los botones.</p>'}
       ${giveN && want && !ruleFits ? '<p class="tmsg">Con esta cantidad la razón de intercambio por ideología no permite ofrecerlo a nadie.</p>' : ''}
       <p class="muted small">${c.bankOnly ? 'En la segunda parte del turno solo se comercia con el banco y los puertos.' : `${ANY} = una carta cualquiera: si la pides, quien acepta elige cuál te da; si la ofreces, quien acepta elige cuál de las tuyas se lleva. ${c.note || ''}`}</p>
       ${resp}<p class="tmsg">${esc(modal.msg || '')}</p>`, '<button id="m-x">Cerrar</button>');
@@ -14839,8 +14965,9 @@ window.CostUI = (function () {
   }
   // rows: [nombre, coste {recurso: n}, id del botón, tipo de dibujo]; icons: {recurso: emoji}; names: {recurso: nombre}
   const isOn = (id) => { const b = document.getElementById(id); return !!(b && b.classList.contains('on')); };
-  function table({ rows, icons, names, color, can, note, fx }) {
-    const chips = (c) => Object.keys(icons).filter((r) => c && c[r]).map((r) => `<span class="rc" title="${names[r] || r}">${icons[r]}${c[r] > 1 ? `<b>×${c[r]}</b>` : ''}</span>`).join('');
+  function table({ rows, icons, names, color, can, note, fx, have, alt }) {
+    const miss = (c, r) => have && (have[r] || 0) + (alt && alt[r] ? have[alt[r]] || 0 : 0) < c[r]; // lo que me falta se marca con borde punteado
+    const chips = (c) => Object.keys(icons).filter((r) => c && c[r]).map((r) => `<span class="rc${miss(c, r) ? ' miss' : ''}" title="${names[r] || r}">${icons[r]}${c[r] > 1 ? `<b>×${c[r]}</b>` : ''}</span>`).join('');
     return `<div class="ctab cards2"><div class="cth">Costes <small>· toca para comprar</small></div>${(fx || []).map((e) => `<div class="ctfx ${e.kind}">${e.kind === 'neg' ? '⚠' : '✦'} ${e.label ? `<b>${e.label}:</b> ` : ''}${String(e.txt).replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]))}</div>`).join('')}${rows.map(([n, c, id, k, sub]) => `<div class="ctr ${can(id) ? 'buy' : ''} ${isOn(id) ? 'on' : ''}" data-cbuy="${id}" ${can(id) ? 'title="Comprar"' : ''}>${icon(k, color)}<div class="cbody"><span class="cn">${n}${sub ? ` <small class="cpv">${sub}</small>` : ''}</span><span class="cc">${chips(c)}</span></div></div>`).join('')}${note ? `<div class="ctn">${note}</div>` : ''}</div>`;
   }
   // items: [{ico (html), n, title}]
@@ -15094,6 +15221,7 @@ window.CostUI = (function () {
   // o = { gameover, myTurn, rollLabel }
   function bar(o) {
     const el = $('#abar'); if (!el) return;
+    const gm = $('.game'); if (gm) gm.classList.toggle('myt', !!o.myTurn && !o.gameover); // en el computador la instrucción de arriba se destaca en mi turno
     if (!on() || o.gameover) { if (el.innerHTML) el.innerHTML = ''; return; }
     const th = $('#b-throw'), e2 = $('#b-end2'), un = $('#b-undo');
     const roll = th && !th.disabled, end = shown(e2);
@@ -15101,7 +15229,7 @@ window.CostUI = (function () {
     if (shown(un)) h += '<button id="a-undo" class="asec" title="Deshace tu última construcción y devuelve lo pagado">↶ Deshacer</button>';
     if (roll) h += `<button id="a-main" class="amain roll" title="Arrojar los dados (tecla Espacio)">🎲 ${o.rollLabel || 'Arrojar dados'}<kbd>Espacio</kbd></button>`;
     else if (end) h += `<button id="a-main" class="amain end" title="Terminar el turno (tecla Enter)">${e2.dataset.label || 'Terminar turno ➜'}<kbd>Enter</kbd></button>`;
-    else h += `<button id="a-main" class="amain" disabled title="${o.myTurn ? 'Ahora no' : 'Espera tu turno'}">${o.myTurn ? '…' : 'Espera tu turno'}</button>`;
+    else h += `<button id="a-main" class="amain" disabled title="${o.myTurn ? 'Ahora no' : 'Espera tu turno'}">${!o.myTurn ? 'Espera tu turno' : o.onMap ? 'Elige en el mapa' : 'Falta tu decisión'}</button>`;
     if (el._h !== h) { el.innerHTML = h; el._h = h; }
     const a = $('#a-main'); if (a) a.onclick = () => { if (roll) th.click(); else if (end) e2.click(); };
     const u = $('#a-undo'); if (u) u.onclick = () => un.click();
@@ -18555,7 +18683,7 @@ window.NVUI = window.ModeUI.nv = (function () {
   // partida online: lo que los demás no deben ver
   function redact(c, seat) { for (const k in c.fog || {}) c.fog[k] = { terr: c.fog[k].terr.map(() => '?'), nums: c.fog[k].nums.map(() => 0) }; for (const e in c.gifts || {}) if (c.gifts[e].k === 'dev') c.gifts[e].card = null; }
 
-  return { isleTags, table, status, scenMini: mini, RULE, id: 'nv', name: 'Navegantes', engine: E, bots: window.NVBots, seats: 6, text: 'Barcos, islas y piratas: 9 escenarios con mapas propios. 3 a 6 jugadores.', ico: () => icon('ship', '#d64541'), cat: 'nvesc',
+  return { isleTags, table, status, scenMini: mini, RULE, id: 'nv', name: 'Navegantes', engine: E, bots: window.NVBots, seats: 6, text: 'Construye barcos, descubre islas y cuídate del pirata. 3 a 6 jugadores.', ico: () => icon('ship', '#d64541'), cat: 'nvesc',
     lobby, goal, goalOf: (o) => SCEN[(o && o.scen) || scen].vp, options: () => ({ scen }), azar: () => ({ scen: 'costas' }), keep: (S) => ({ scen: S.scen }), create, box,
     bind: (a) => { A = a; }, icon, hex, under, over, targets, phaseText, buys, rows, badges, noTitle, pieces: PCS, hud, kinds: KINDS, closable: CLOSE, wantsModal, modal, spot, rulesHtml, topics: TOPICS, cats: CATS, catBody, redact, label: (S) => SCEN[S.scen].name };
 })();
@@ -22348,6 +22476,10 @@ window.CRUI = function (TH) { // TH: { id, engine, who?, face? }; «Flota explor
     lobEl.querySelectorAll('[data-crs]').forEach((b) => (b.onclick = () => { scen = b.dataset.crs; try { localStorage.setItem(KEY, scen); } catch (e) { /* sin almacenamiento */ } paint(); if (lobCb) lobCb(); }));
   }
   const lobby = (el, cb) => { lobEl = el; lobCb = cb; paint(); };
+  // para el selector de mapa o escenario del Clásico (app.js, HOSTED)
+  const scenNow = () => scen, scenSet = (id) => { scen = id; try { localStorage.setItem(KEY, scen); } catch (e) { /* sin almacenamiento */ } }, scenBind = () => {};
+  const scenBtn = (id, on) => `<button type="button" role="radio" aria-checked="${on}" class="${on ? 'on' : ''}" data-xs="${id}" data-crs="${id}"><i class="frsi">${SICO[id]()}</i><b>${SCEN[id].name}</b><small>${SCEN[id].vp} puntos · 3 a ${SCEN[id].max}</small></button>`;
+  const scenNote = () => `<p class="hint nvdesc">${SCEN[scen].desc}</p>`;
   const create = (o) => E.createGame(Object.assign(options(), o));
   function box(S) { const xs = S.hexes.map((h) => h.x * SC), ys = S.hexes.map((h) => h.y * SC), x0 = Math.min(...xs) - 62, y0 = Math.min(...ys) - 70; return `${f(x0)} ${f(y0)} ${f(Math.max(...xs) + 62 - x0)} ${f(Math.max(...ys) + 70 - y0)}`; }
   const label = (S) => SCEN[S.scen].name + (S.boardClashes ? `. Este mapa rompe ${S.boardClashes} regla(s): no hubo forma de cumplirlas todas.` : '');
@@ -22380,7 +22512,7 @@ window.CRUI = function (TH) { // TH: { id, engine, who?, face? }; «Flota explor
     c.queue = c.queue.map((t) => { if (t.p === seat || t.p == null) return t; const o = Object.assign({}, t); if (o.cards) o.cards = o.cards.map(() => '?'); delete o.hand; if (['loot', 'back'].includes(o.k)) o.opts = []; return o; });
   }
   const KINDS = ['ask', 'crhelp', 'crfav', 'crgift', 'croil', 'crstore', 'crinfo'], CLOSE = KINDS.slice(1);
-  return { id: 'cr', name: 'Escenarios cortos', engine: E, bots: window.CRBots, seats: 6, max: () => SCEN[scen].max, gen: true, text: 'Ayudantes, favores, petróleo, semillas, fútbol y un conejo: 6 escenarios cortos. 3 a 6 jugadores.', ico: () => icon('x-help'), cat: 'crvec',
+  return { id: 'cr', name: 'Clásico con reglas extra', scenNow, scenSet, scenBtn, scenNote, scenBind, engine: E, bots: window.CRBots, seats: 6, max: () => SCEN[scen].max, gen: true, text: 'Ayudantes, favores, petróleo, semillas, fútbol y un conejo: 6 escenarios cortos. 3 a 6 jugadores.', ico: () => icon('x-help'), cat: 'crvec',
     lobby, goal: () => { const g = goalOf(); return [g, g - 2]; }, goalOf, options, azar: () => ({ scen: 'ayudantes' }), keep: (S) => ({ scen: S.scen }), create, box, label,
     resFor: E.resFor, get basic() { return A && A.S && A.S.scen === 'petroleo' ? E.RES : E.BASIC; }, decide: ['crhelp', 'crfav', 'crgift', 'croil', 'crstore'], tradeNote: (S) => `Banco 4:1, puerto 3:1, puerto especial 2:1.${S.scen === 'petroleo' ? ' El petróleo solo se cambia entre jugadores.' : ''} Entre jugadores el cambio es libre.`,
     install, bind: (a) => { A = a; }, icon, hex, building, under: () => '', over: (S) => over(S) + marks(), prev: (S) => S.hexes.map((h) => hex(S, h, h.x * SC, h.y * SC)).join('') + (S.bunny != null ? `<g transform="translate(${f(S.hexes[S.bunny].x * SC)} ${f(S.hexes[S.bunny].y * SC - 10)})">${g0(BUNNY)}</g>` : ''),
@@ -23481,6 +23613,11 @@ window.LYUI = window.ModeUI.ly = (function () {
     lobEl.querySelectorAll('[data-scen]').forEach((b) => (b.onclick = () => { scen = b.dataset.scen; try { localStorage.setItem(KEY, scen); } catch (e) { /* sin almacenamiento */ } paintLobby(); if (lobCb) lobCb(); })); const c = lobEl.querySelector('.lycont input'); if (c) c.onchange = () => (cont = c.checked);
   }
   const lobby = (el, cb) => { lobEl = el; lobCb = cb; paintLobby(); };
+  // para el selector de mapa o escenario de Navegantes, Ciudades y Caballeros y Expansiones combinadas (app.js, HOSTED)
+  const scenNow = () => scen, scenSet = (id) => { scen = id; try { localStorage.setItem(KEY, scen); } catch (e) { /* sin almacenamiento */ } };
+  const scenBtn = (id, on) => `<button type="button" role="radio" aria-checked="${on}" class="${on ? 'on' : ''}" data-xs="${id}" data-scen="${id}">${mini(id)}<b>${SCEN[id].name}</b><small>${kind(id)} · ${pts(id)}</small></button>`;
+  const scenNote = () => { const x = sagaFor(scen); return `<p class="hint nvdesc">${SCEN[scen].desc}</p>${x ? `<label class="lycont"><input type="checkbox" ${cont ? 'checked' : ''}> Seguir la leyenda guardada (${x.n} jugadores)</label>` : ''}`; };
+  const scenBind = (el) => { const c = el.querySelector('.lycont input'); if (c) c.onchange = () => (cont = c.checked); };
   const goal = () => [SCEN[scen].vp, SCEN[scen].vp - 3], options = () => ({ scen, saga: cont ? sagaFor(scen) || undefined : undefined });
   const create = (o) => { o = Object.assign({ scen }, o); if (o.rules && o.rules.vpToWin === SCEN[o.scen].vp) { o.rules = Object.assign({}, o.rules); delete o.rules.vpToWin; } return E.createGame(o); }; // la meta normal depende de cuántos juegan
   const keepSaga = (S) => { const o = S.sagaOut; if (!o || S.lyKept) return; S.lyKept = true; try { const all = saved(); all[o.saga] = o; localStorage.setItem(SAGA, JSON.stringify(all)); } catch (e) { /* sin almacenamiento */ } };
@@ -23745,7 +23882,7 @@ window.LYUI = window.ModeUI.ly = (function () {
     const mine = seat == null ? null : c.players[seat]; if (c.cast) { const t = c.queue[0]; c.cast.forEach((x, i) => { if (x.by == null && !(mine && mine.seen.includes(i))) x.c = {}; }); } for (const p of c.players) { if (p.id !== seat && p.seen) p.seen = []; if (p.id !== seat && p.arks) p.arks = p.arks.map((a) => ({ k: '?', on: a.on })); }
     for (const v in c.beasts || {}) { const b = c.beasts[v]; if (seat == null || !(b.by || []).includes(seat)) b.f = 0; } for (const h of c.hexes) if (h.fort) h.fort = { oculto: 1 }; if (c.scen === 'especias') c.queue = c.queue.map((t) => (t.k === 'trato' && t.p !== seat ? { k: t.k, p: t.p } : t));
   }
-  const ON = { RULE, id: 'ly', name: 'Escenarios largos', engine: E, bots: window.LYBots, seats: 4, max: () => 4, text: 'Tesoros, Dragones y Aventureros, La leyenda de los ladrones del mar y La leyenda de los conquistadores. 16 escenarios de 3 o 4 jugadores.', ico: () => svg(DRAGON, '-20 -18 40 34'), cat: 'lyesc', ck, resFor: (S) => (S ? E.resFor(S) : RES), basic: RES,
+  const ON = { RULE, id: 'ly', name: 'Historias y aventuras', GROUPS, scenNow, scenSet, scenBtn, scenNote, scenBind, engine: E, bots: window.LYBots, seats: 4, max: () => 4, text: 'Tesoros, Dragones y Aventureros, La leyenda de los ladrones del mar y La leyenda de los conquistadores. 16 escenarios de 3 o 4 jugadores.', ico: () => svg(DRAGON, '-20 -18 40 34'), cat: 'lyesc', ck, resFor: (S) => (S ? E.resFor(S) : RES), basic: RES,
     lobby, goal, goalOf: (o) => { const d = SCEN[(o && o.scen) || scen]; return d.vp; }, options, azar: () => ({ scen: 'tesoros' }), keep: (S) => ({ scen: S.scen }), create, box, bind: (a) => { A = a; CK.bind(a); NV.bind(a); }, install, icon, tile, hex, under, over, building, mark, targets, hits, after, phaseText, buys, rows, badges, chips, noTitle, hud, kinds: KINDS, closable: CLOSE, decide: DECIDE, wantsModal, modal, spot, startCard, glyph, rulesHtml, topics: TOPICS, cats: CATS, catBody, redact, endHtml, label: (S) => SCEN[S.scen].name, tradeNote: (S) => (war(S) ? 'Banco 3:1, puerto especial 2:1. Las mercancías también se cambian.' : ck(S) ? 'Banco 4:1, puerto 3:1, puerto especial 2:1. Las mercancías (tela, moneda y papel) también se cambian.' : S.scen === 'especias' ? 'Banco 4:1, puerto 3:1, puerto especial 2:1. Las especias solo se cambian entre jugadores.' : 'Banco 4:1, puerto 3:1, puerto especial 2:1. Entre jugadores el cambio es libre.') };
   Object.defineProperty(ON, 'pieces', { get: () => { const S = cur(); return S && ck(S) && !D(S).sea ? [] : [['ship', 'Barcos']]; } });
   Object.defineProperty(ON, 'stats', { get: () => { const S = cur(); return S && ck(S) ? CK.stats : undefined; } });
@@ -37624,7 +37761,7 @@ window.Profile = (function () {
   function remove() { ls.set(KEY, null); ls.set(CUR, null); ls.set(LINKED, null); Sync.stop(); }
   const skipped = () => ls.get(SKIP) === '1';
   const skip = () => ls.set(SKIP, '1');
-  const modeOf = (m) => (m === 'base' || m === 'ck' || MODE_NAME[m] ? m : 'mach'), MODE_NAME = { base: 'Clásico', ck: 'Ciudades y Caballeros', mach: 'Machinationes', nv: 'Navegantes', tb: 'Mercaderes y Bárbaros', pe: 'Piratas y Exploradores', cr: 'Escenarios cortos', ly: 'Escenarios largos', mx: 'Expansiones combinadas', dd: 'Dice Game', jr: 'Junior', sg: 'The Struggle', ik: 'El auge de los incas', ne: 'Nuevas energías', dh: 'El amanecer de la humanidad', eg: 'El antiguo Egipto', ro: 'La lucha por Roma', el: 'Elasund', ca: 'Candamir', rv: 'Rivals', sf: 'Starfarers', sd: 'Starfarers Duel', ot: 'On the Road', kd: 'Kids', tk: 'Flota exploradora', gt: 'Centinelas del Norte' };
+  const modeOf = (m) => (m === 'base' || m === 'ck' || MODE_NAME[m] ? m : 'mach'), MODE_NAME = { base: 'Clásico', ck: 'Ciudades y Caballeros', mach: 'Machinationes', nv: 'Navegantes', tb: 'Mercaderes y Bárbaros', pe: 'Piratas y Exploradores', cr: 'Clásico con reglas extra', ly: 'Historias y aventuras', mx: 'Expansiones combinadas', dd: 'Dice Game', jr: 'Junior', sg: 'The Struggle', ik: 'El auge de los incas', ne: 'Nuevas energías', dh: 'El amanecer de la humanidad', eg: 'El antiguo Egipto', ro: 'La lucha por Roma', el: 'Elasund', ca: 'Candamir', rv: 'Rivals', sf: 'Starfarers', sd: 'Starfarers Duel', ot: 'On the Road', kd: 'Kids', tk: 'Flota exploradora', gt: 'Centinelas del Norte' };
   const stMode = (S) => (MODE_NAME[S.mode] ? S.mode : 'base');
   // totales a partir de las partidas
   function totals(p) {
@@ -38809,7 +38946,7 @@ window.MDrag = (() => {
           <aside><div id="players"></div><div class="rdrawer"><button class="drclose" data-close="1">Cerrar ✕</button><div id="costs"></div><div class="bank" id="bank"></div></div></aside>
         </main>
         <div id="rivals"></div>
-        <div class="mtabs"><button data-log="1" class="mt-log" title="Registro">📜</button><button data-dr="top" class="mt-top" title="Tableros de los rivales">👥 Rivales</button><button data-dr="left" class="mt-left" title="Comerciar">⇄</button><button data-dr="right" class="mt-right" title="Costes y construir">${window.Sprites ? window.Sprites.martillos : '🛠'}</button><button data-dr="bottom" class="mt-bottom" title="Mi tablero">🂠 Mi tablero</button></div>
+        <div class="mtabs"><button data-log="1" class="mt-log" title="Registro">📜</button><button data-dr="top" class="mt-top" title="Tableros de los rivales">👥 Rivales</button><button data-dr="left" class="mt-left" title="Comerciar">⇄<small>Comerciar</small></button><button data-dr="right" class="mt-right" title="Costes y construir">${window.Sprites ? window.Sprites.martillos : '🛠'}<small>Construir</small></button><button data-dr="bottom" class="mt-bottom" title="Mi tablero">🂠 Mi tablero</button></div>
         <footer class="mfoot2">
           <button class="drclose" data-close="1">Cerrar ✕</button>
           <div id="hand"></div>
@@ -38907,7 +39044,7 @@ window.MDrag = (() => {
     // botón de dados sobre la mesa: solo se habilita cuando te toca arrojar
     const due = myTurn() && (S.phase === 'order' || S.phase === 'preroll');
     const t = $('#b-throw'); t.disabled = !due; t.classList.toggle('due', due);
-    t.querySelector('span').textContent = S.phase === 'order' ? 'Orden' : 'Arrojar';
+    t.querySelector('span').textContent = 'Arrojar';
     const e2 = $('#b-end2'); e2.style.display = myTurn() && S.phase === 'main' ? '' : 'none';
     $('#b-undo').style.display = 'none'; // sin botón Deshacer (Jp): basta con el segundo toque que confirma
     const lt = $('.mt-left'); lt.disabled = !(myTurn() && S.phase === 'main');
@@ -39708,7 +39845,7 @@ window.MDrag = (() => {
       rows.forEach((r) => { const k = r[3].startsWith('potencia') ? 'potencia' : r[3]; if (k === 'potencia') r[4] = `(${vp.potencia}pv) ${built.potencia}/${tot.potencia}`; else if (sub[k]) r[4] = `${sub[k][0] ? `(${sub[k][0]}pv) ` : ''}${built[k]}/${tot[k]}`; });
     }
     const tax = viewer != null ? M.activeEffects(S, viewer).filter((e) => e.where === 'costs' || e.where === 'trade') : [];
-    el.innerHTML = inv + window.CostUI.table({ rows, icons: ICON, names: RNAME, color: col, can, note: 'Hierro fundido puede reemplazar al mineral y mano de obra al cereal (no al revés)', fx: tax.map((e) => ({ kind: e.kind, txt: e.txt, label: e.where === 'trade' ? 'Comercio' : e.kind === 'neg' ? 'Impuesto' : 'Descuento' })) });
+    el.innerHTML = inv + window.CostUI.table({ rows, icons: ICON, names: RNAME, color: col, can, have: me ? shownHand(me) : null, alt: { mineral: 'hierro', cereal: 'obra' }, note: 'Hierro fundido puede reemplazar al mineral y mano de obra al cereal (no al revés)', fx: tax.map((e) => ({ kind: e.kind, txt: e.txt, label: e.where === 'trade' ? 'Comercio' : e.kind === 'neg' ? 'Impuesto' : 'Descuento' })) });
     el.querySelectorAll('.ctr.buy').forEach((r) => (r.onclick = () => {
       const id = r.dataset.cbuy;
       if (id === 'b-pot-silo' || id === 'b-pot-forja') { const type = id.slice(6); const pl = S.players[viewer]; if (!pl.potCat) { modal = { kind: 'potcat', type }; render(); } else { pendingCat = pl.potCat; mode = mode === 'potencia' ? null : 'potencia'; render(); } return; }
@@ -39838,7 +39975,7 @@ window.MDrag = (() => {
 
   // Computador: panel al lado de Mi tablero (informe UX/UI): mis puntos, respuestas pendientes, empeños y mis títulos
   function renderSide() {
-    if (window.Desk) window.Desk.bar({ gameover: S.phase === 'gameover', myTurn: myTurn(), rollLabel: S.phase === 'order' ? 'Arrojar por el orden' : 'Arrojar dados' });
+    if (window.Desk) window.Desk.bar({ gameover: S.phase === 'gameover', myTurn: myTurn(), onMap: !!mode || ['setup', 'moveRobber'].includes(S.phase), rollLabel: S.phase === 'order' ? 'Ver quién parte' : 'Arrojar dados' });
     if (window.Chat) window.Chat.sync();
     const el = $('#side'); if (!el) return;
     if (!deskLay() || viewer == null) { if (el.innerHTML) el.innerHTML = ''; return; }
@@ -40080,7 +40217,7 @@ window.MDrag = (() => {
         $('#m-x').onclick = close; return;
       }
       case 'menu':
-        H(box('Menú', `<div class="choices col"><label>Velocidad de los bots <select id="m-speed"><option value="3500">Muy lenta</option><option value="2000">Lenta</option><option value="650">Normal</option><option value="250">Rápida</option></select></label><button id="m-new">${isClient() ? 'Salir de la sala' : 'Abandonar y crear nueva partida' + (online() ? ' (cierra la sala)' : '')}</button>${window.TopBar.menuHtml()}${window.IslaApp.orientButtons()}<p class="muted">Semilla del tablero: ${S.initialSeed}<br>${window.IslaApp.versionText()}</p></div>`, '<button class="primary" id="m-x">Volver al juego</button>'));
+        H(box('Menú', `<div class="choices col"><label>Velocidad de los bots <select id="m-speed"><option value="3500">Muy lenta</option><option value="2000">Lenta</option><option value="650">Normal</option><option value="250">Rápida</option></select></label>${window.TopBar.menuHtml()}${window.IslaApp.orientButtons()}<button id="m-new" class="mquit">${isClient() ? 'Salir de la sala' : 'Abandonar y crear nueva partida' + (online() ? ' (cierra la sala)' : '')}</button><p class="muted">Semilla del tablero: ${S.initialSeed}<br>${window.IslaApp.versionText()}</p></div>`, '<button class="primary" id="m-x">Volver al juego</button>'));
         window.TopBar.bindMenu(() => { modal = null; render(); });
         $('#m-speed').value = String(X.botDelay());
         $('#m-speed').onchange = (e) => X.setBotDelay(+e.target.value, S);
@@ -40318,8 +40455,8 @@ window.MDrag = (() => {
 //   players: [mín, máx] si no se quiere el de ModeUI (min / seats)
 //   bg: fondo del dibujo (degradado CSS); hue: color del ícono
 //   nuevo: 'AAAA-MM-DD' (fecha en que se publicó: lleva la etiqueta NUEVO 45 días)
-//   fam: 'mach' | 'catan' | 'escenario' (grupo en «Ver todos»); orden: número (menor = antes)
-//   ('aparte' = juegos de Catan que no usan el tablero del Clásico)
+//   fam: grupo en la portada: 'mach' | 'catan' (Catan y expansiones), 'rapido' (cortos o de cartas), 'aparte' (otros mundos)
+//   orden: número (menor = antes). fam 'dentro': no tiene tarjeta, se elige como mapa o escenario de otro juego (HOSTED en app.js)
 //   destacado: true para que lleve la etiqueta NUEVO (si no, la llevan solo los 3 más recientes)
 //   dibujo: la escena de src/gameart.js con el mismo id (si no hay, se usa bg + ícono)
 //   week: true para forzarlo como «Juego de la semana» (si no, rota entre los nuevos cada semana)
@@ -40331,12 +40468,12 @@ window.GameInfo = {
   nv: { mins: [75, 120], players: [3, 6], bg: 'linear-gradient(135deg,#175a86,#5fb2d8)', fam: 'catan', orden: 4, nuevo: '2027-01-01', tag: '9 escenarios con barcos e islas' },
   tb: { mins: [60, 120], players: [2, 6], bg: 'linear-gradient(135deg,#7d4f24,#d3964a)', fam: 'catan', orden: 5, nuevo: '2027-01-01', tag: '6 escenarios con ríos y caravanas' },
   pe: { mins: [90, 120], players: [3, 6], bg: 'linear-gradient(135deg,#235f52,#86c39b)', fam: 'catan', orden: 6, nuevo: '2027-01-01', tag: '5 escenarios de exploración' },
-  ly: { mins: [90, 150], players: [3, 4], bg: 'linear-gradient(135deg,#5c1f2e,#c9803a)', fam: 'escenario', orden: 8, nuevo: '2027-01-01', tag: '16 escenarios con tesoros, dragones y leyendas por capítulos' },
+  ly: { mins: [90, 150], players: [3, 4], bg: 'linear-gradient(135deg,#5c1f2e,#c9803a)', fam: 'dentro', orden: 8, nuevo: '2027-01-01', tag: '16 escenarios con tesoros, dragones y leyendas por capítulos' },
   mx: { mins: [90, 150], players: [3, 6], bg: 'linear-gradient(135deg,#175a86,#7d4f24)', fam: 'catan', orden: 7, nuevo: '2027-01-01', tag: 'Dos expansiones en una misma partida' },
-  cr: { mins: [45, 90], players: [3, 6], bg: 'linear-gradient(135deg,#7a3f6b,#e0a06a)', fam: 'escenario', orden: 7, nuevo: '2027-01-01', tag: '6 escenarios cortos con reglas propias' },
-  dd: { mins: [15, 30], players: [2, 6], bg: 'linear-gradient(135deg,#8a3b2c,#e0a45a)', fam: 'aparte', orden: 20, nuevo: '2027-01-01', tag: 'Tres tiros y a construir, con Plus y Extra' },
-  jr: { mins: [20, 30], players: [2, 4], bg: 'linear-gradient(135deg,#1c6f8c,#7fd0c4)', fam: 'aparte', orden: 21, nuevo: '2027-01-01', tag: 'Islas, barcos y un capitán fantasma' },
-  sg: { mins: [30, 45], players: [2, 6], bg: 'linear-gradient(135deg,#4a3a6b,#b58ad0)', fam: 'aparte', orden: 22, nuevo: '2027-01-01', tag: 'Rápido y solo con cartas' },
+  cr: { mins: [45, 90], players: [3, 6], bg: 'linear-gradient(135deg,#7a3f6b,#e0a06a)', fam: 'dentro', orden: 7, nuevo: '2027-01-01', tag: '6 escenarios cortos con reglas propias' },
+  dd: { mins: [15, 30], players: [2, 6], bg: 'linear-gradient(135deg,#8a3b2c,#e0a45a)', fam: 'rapido', orden: 20, nuevo: '2027-01-01', tag: 'Tres tiros y a construir, con Plus y Extra' },
+  jr: { mins: [20, 30], players: [2, 4], bg: 'linear-gradient(135deg,#1c6f8c,#7fd0c4)', fam: 'rapido', orden: 21, nuevo: '2027-01-01', tag: 'Islas, barcos y un capitán fantasma' },
+  sg: { mins: [30, 45], players: [2, 6], bg: 'linear-gradient(135deg,#4a3a6b,#b58ad0)', fam: 'rapido', orden: 22, nuevo: '2027-01-01', tag: 'Rápido y solo con cartas' },
   ik: { mins: [60, 90], players: [3, 4], bg: 'linear-gradient(135deg,#14482a,#e0a02c)', fam: 'aparte', orden: 23, nuevo: '2027-01-01', tag: 'Tres tribus que nacen, brillan y decaen' },
   ne: { mins: [60, 90], players: [3, 4], bg: 'linear-gradient(135deg,#1f6f5c,#a8d86a)', fam: 'aparte', orden: 26, nuevo: '2027-01-01', tag: 'Centrales, ciencia y una isla que se calienta' },
   dh: { mins: [60, 90], players: [3, 4], bg: 'linear-gradient(135deg,#7a4a22,#3f93bd)', fam: 'aparte', orden: 27, nuevo: '2027-01-01', tag: 'De África a todo el mundo, con exploradores y amenazas' },
@@ -40344,11 +40481,11 @@ window.GameInfo = {
   ca: { mins: [60, 90], players: [2, 4], bg: 'linear-gradient(135deg,#4f8f3c,#a9cf5c)', fam: 'aparte', orden: 34, nuevo: '2027-01-01', tag: 'Aventuras de los primeros colonos' },
   el: { mins: [45, 90], players: [2, 4], bg: 'linear-gradient(135deg,#3c86b0,#c79055)', fam: 'aparte', orden: 33, nuevo: '2027-01-01', tag: 'Una ciudad nueva junto al mar' },
   ro: { mins: [75, 120], players: [2, 4], bg: 'linear-gradient(135deg,#8a2a22,#d9a95a)', fam: 'aparte', orden: 32, nuevo: '2027-01-01', tag: 'Dos tribus contra las ciudades del Imperio' },
-  rv: { mins: [45, 90], players: [2, 2], bg: 'linear-gradient(135deg,#6b2f2a,#d9a441)', fam: 'aparte', orden: 24, nuevo: '2027-01-01', tag: 'Duelo de cartas, nueve eras y torneo' },
+  rv: { mins: [45, 90], players: [2, 2], bg: 'linear-gradient(135deg,#6b2f2a,#d9a441)', fam: 'rapido', orden: 24, nuevo: '2027-01-01', tag: 'Duelo de cartas, nueve eras y torneo' },
   sf: { mins: [90, 150], players: [3, 6], bg: 'linear-gradient(135deg,#131a33,#6a4fc4)', fam: 'aparte', orden: 23, nuevo: '2027-01-01', tag: 'Naves, planetas y encuentros en el espacio' },
-  sd: { mins: [45, 75], players: [2, 2], bg: 'linear-gradient(135deg,#2a1030,#d0683f)', fam: 'aparte', orden: 25, nuevo: '2027-01-01', tag: 'Duelo de naves: explorar, comerciar y vencer piratas' },
-  ot: { mins: [15, 30], players: [3, 4], bg: 'linear-gradient(135deg,#a3262a,#f0a94a)', fam: 'aparte', orden: 30, nuevo: '2027-01-01', tag: 'Cartas para llevar a todos lados' },
-  kd: { mins: [15, 20], players: [2, 4], bg: 'linear-gradient(135deg,#4f8a3a,#f2d06b)', fam: 'aparte', orden: 31, nuevo: '2027-01-01', tag: 'Para los más chicos' },
+  sd: { mins: [45, 75], players: [2, 2], bg: 'linear-gradient(135deg,#2a1030,#d0683f)', fam: 'rapido', orden: 25, nuevo: '2027-01-01', tag: 'Duelo de naves: explorar, comerciar y vencer piratas' },
+  ot: { mins: [15, 30], players: [3, 4], bg: 'linear-gradient(135deg,#a3262a,#f0a94a)', fam: 'rapido', orden: 30, nuevo: '2027-01-01', tag: 'Cartas para llevar a todos lados' },
+  kd: { mins: [15, 20], players: [2, 4], bg: 'linear-gradient(135deg,#4f8a3a,#f2d06b)', fam: 'rapido', orden: 31, nuevo: '2027-01-01', tag: 'Para los más chicos' },
   rl: { mins: [120, 150], players: [3, 4], bg: 'linear-gradient(135deg,#7a3b22,#e2b45c)', fam: 'aparte', orden: 28, nuevo: '2027-01-01', tag: 'Carretas al Oeste, rieles y trenes' },
   mr: { mins: [60, 90], players: [3, 4], bg: 'linear-gradient(135deg,#2f5f7c,#c9a66a)', fam: 'aparte', orden: 29, nuevo: '2027-01-01', tag: 'Ciudades y doce monumentos con recompensa' },
   mm: { mins: [60, 90], players: [3, 4], bg: 'linear-gradient(135deg,#7a3f5a,#e0b24a)', fam: 'aparte', orden: 30, nuevo: '2027-01-01', tag: 'Caravanas y casas por tierra y mar' },
@@ -40629,7 +40766,7 @@ window.GameInfo = {
               <button type="button" data-tab="azar" role="tab"><i>🎲</i><span><b>Rivales al azar</b><small>Gente conectada ahora</small></span></button>
             </div>
             <section class="hb-games">
-              <div class="hb-ghead"><h3>Juegos</h3><div class="hb-chips" id="hb-chips"></div><input type="search" id="hb-q" placeholder="Buscar juego" autocomplete="off"><button type="button" class="hb-alllink" id="hb-all">Ver todos</button></div>
+              <div class="hb-ghead"><h3>Juegos</h3><div class="hb-chips" id="hb-chips"></div><input type="search" id="hb-q" placeholder="Buscar juego o escenario" autocomplete="off"><button type="button" class="hb-alllink" id="hb-all">Ver todos</button></div>
               <div class="hb-grid" id="hb-grid"></div>
             </section>
             <aside class="hb-pick">
@@ -40637,6 +40774,7 @@ window.GameInfo = {
               <div class="hb-in">
                 <div class="hb-head"><h2 id="hb-name"></h2><div class="hb-meta" id="hb-meta"></div></div>
                 <p class="hb-text" id="hb-text"></p>
+                <button type="button" class="hb-scen" id="hb-scen"></button>
                 <div class="hb-set" id="hb-set"></div>
                 <div class="hb-links"><button type="button" class="hb-link" id="lb-new">⚙ Personalizar partida ›</button>${saved ? '<button type="button" class="hb-cont" id="resume">▶ Continuar partida</button>' : ''}</div>
                 <section class="lb-join">
@@ -40655,16 +40793,17 @@ window.GameInfo = {
           <button type="button" class="lb-home" id="lb-home" title="Volver a la portada">‹ Portada</button>
         </div>
         <div class="setup-card lb-main">
-          <ol class="lb-steps"><li data-go="1">Portada</li><li data-go="2">Modalidad y jugadores</li><li data-go="3">Mapa y reglas</li></ol>
+          <ol class="lb-steps"><li data-go="1">Juego</li><li data-go="2">Mapa y jugadores</li><li data-go="3">Ajustes</li></ol>
           <section class="lb-sec st2">
-            <h3>Modalidad</h3>
+            <h3>Tu juego</h3>
+            <div class="lb-game" id="lb-game"></div>
             <div class="modes">
               <label class="mode m-mach"><input type="radio" name="gmode" value="mach" ${lastMode !== 'base' && lastMode !== 'ck' && !XM[lastMode] ? 'checked' : ''}><i class="mico">${window.Sprites ? window.Sprites.ico('cards') : ''}</i><b>Machinationes</b><span>Ideologías Señorío y Gremio, Potencias, empeño y cartas en respuesta. 3 a 4 jugadores.</span></label>
               <label class="mode m-ck"><input type="radio" name="gmode" value="ck" ${lastMode === 'ck' ? 'checked' : ''}><i class="mico">${CK ? CK.icon('ck-activate', '#3f6fc4') : ''}</i><b>Ciudades y Caballeros</b><span>Mejoras, metrópolis, cartas de progreso y asedios de bárbaros. 3 a 6 jugadores, a 13 puntos.</span></label>
               ${Object.values(XM).map((x) => `<label class="mode m-x"><input type="radio" name="gmode" value="${x.id}" ${lastMode === x.id ? 'checked' : ''}><i class="mico">${x.ico()}</i><b>${x.name}</b><span>${x.text}</span></label>`).join('')}
               <label class="mode m-base"><input type="radio" name="gmode" value="base" ${lastMode === 'base' ? 'checked' : ''}><i class="mico">${window.Sprites ? window.Sprites.ico('scroll') : ''}</i><b>Clásico</b><span>Reglas clásicas: 5 recursos, ladrón y cartas de desarrollo. 3 a 6 jugadores.</span></label>
             </div>
-            <div id="lb-x"></div>
+            <div id="lb-xbox"><div id="lb-x"></div></div>
             <p class="hint lb-knight" id="lb-knight">¿Caballeros? Son cartas que mueven al ladrón, no figuras del mapa. <button type="button" class="lb-link" id="lb-kn">Ver carta</button></p>
             <p class="hint lb-knight" id="lb-devs">¿Qué hacen las cartas de desarrollo? <button type="button" class="lb-link" id="lb-dv">Ver catálogo</button></p>
           </section>
@@ -40780,8 +40919,25 @@ window.GameInfo = {
     const goalOf = () => (XM[curMode()] ? XM[curMode()].goal() : curMode() === 'ck' ? [13, 10] : [10, 8]);
     const syncGoal = () => { const [g, c] = goalOf(); $('#vpwin').value = g; $('#short').textContent = `Partida corta (${c})`; };
     document.querySelectorAll('input[name=gmode]').forEach((x) => x.addEventListener('change', () => { preview(); syncGoal(); }));
-    const syncX = () => { const x = XM[curMode()]; $('#lb-x').innerHTML = ''; if (curMode() === 'base') famPick($('#lb-x'), preview); if (x) x.lobby($('#lb-x'), () => { document.querySelectorAll('.prow.extra').forEach((r) => +r.dataset.i >= maxSeats() && seatOn(r, false)); syncStart(); preview(); syncGoal(); }); };
-    document.querySelectorAll('input[name=gmode]').forEach((n) => n.addEventListener('change', syncX)); syncX();
+    // Un solo lugar para el mapa o escenario: el propio del juego y, debajo, los escenarios que le agregan reglas (HOSTED).
+    // Al tocar uno de otra modalidad interna (cr, ly) se marca esa modalidad; el jugador sigue viendo el mismo juego.
+    const setMode = (id) => { const m = $(`input[name=gmode][value="${id}"]`); if (!m || m.checked) return; m.checked = true; m.dispatchEvent(new Event('change', { bubbles: true })); };
+    const syncX = () => {
+      const gm = curMode(), host = hostOf(gm), own = gm === host, x = XM[host], el = $('#lb-x');
+      el.innerHTML = '<div class="xs-own"></div><div class="xs-more"></div>';
+      const o = el.firstChild, more = el.lastChild, done = () => { document.querySelectorAll('.prow.extra').forEach((r) => +r.dataset.i >= maxSeats() && seatOn(r, false)); syncStart(); preview(); syncGoal(); lob.dispatchEvent(new Event('scen')); };
+      const cb = () => { if (curMode() !== host) return setMode(host); done(); };
+      if (host === 'base') famPick(o, cb);
+      else if (host === 'ck') { o.innerHTML = `<h4>Mapa</h4><div class="nvscens" role="radiogroup" aria-label="Mapa"><button type="button" role="radio" aria-checked="${own}" class="${own ? 'on' : ''}"><b>Mapa al azar</b><small>Distinto en cada partida</small></button></div>`; o.querySelector('button').onclick = cb; }
+      else if (x) x.lobby(o, cb);
+      if (!own) { o.querySelectorAll('button.on').forEach((n) => { n.classList.remove('on'); n.setAttribute('aria-checked', 'false'); }); o.querySelectorAll('.hint').forEach((n) => n.remove()); }
+      const H = HOSTED[host] || []; if (!H.length) return;
+      const U = XM[H[0].mode], on = own ? null : XM[gm].scenNow();
+      more.innerHTML = H.map((g) => `<h4>${g.t}</h4><p class="hint xs-sub">${g.s}</p><div class="nvscens${g.mode === 'cr' ? ' frscens' : ' lyscens'}" role="radiogroup" aria-label="${g.t}">${g.ids.map((id) => XM[g.mode].scenBtn(id, id === on)).join('')}</div>`).join('') + (own ? '' : XM[gm].scenNote());
+      more.querySelectorAll('[data-xs]').forEach((n) => (n.onclick = () => { U.scenSet(n.dataset.xs); if (curMode() === H[0].mode) { syncX(); done(); } else setMode(H[0].mode); }));
+      if (!own) XM[gm].scenBind(more);
+    };
+    document.querySelectorAll('input[name=gmode]').forEach((n) => n.addEventListener('change', () => { syncX(); lob.dispatchEvent(new Event('scen')); })); syncX();
     syncGoal();
     $('#short').onclick = () => { $('#vpwin').value = goalOf()[1]; };
     preview();
@@ -40831,6 +40987,18 @@ window.GameInfo = {
   // Portada con tarjetas de juegos (boceto aprobado por Jp, 2027-01-01, ideas de colonist.io): juego de la semana,
   // pestañas Bots / Amigos / Al azar, tarjetas con filtros y buscador, y el juego elegido con un botón «Jugar».
   // Cada juego sale de la lista de modalidades (ModeUI) más su ficha en src/juegos.js (duración, dibujo, «nuevo»).
+  // Escenarios que se juegan sobre otro juego: el jugador elige primero el juego y después el mapa o escenario.
+  // cr (reglas extra sobre el Clásico) y ly (historias con barcos o caballeros) siguen siendo modalidades por dentro.
+  const LY_SUB = { tesoros: 'Mapas grandes con tesoros, dragones y tierras por descubrir.', naufragos: 'Una historia en cuatro capítulos.', resistir: 'Una historia en tres capítulos, todos contra el juego.' };
+  const INNER = ['cr', 'ly'];
+  const HOSTED = { base: [], nv: [], ck: [], mx: [] };
+  if (XM.cr) HOSTED.base.push({ mode: 'cr', t: 'Clásico con reglas extra', s: 'La misma isla del Clásico, con algo nuevo que aprender.', ids: window.CREngine.SCENS });
+  if (XM.ly) XM.ly.GROUPS.forEach(([t, ids]) => { for (const h of ['nv', 'ck', 'mx']) { const l = ids.filter((id) => lyHost(id) === h); if (l.length) HOSTED[h].push({ mode: 'ly', t, s: LY_SUB[ids[0]] || '', ids: l }); } });
+  function lyHost(id) { const d = window.LYEngine.SCEN[id]; return d.from ? 'mx' : d.ck || d.coop ? 'ck' : 'nv'; }
+  function hostOf(gm, scen) { return gm === 'cr' ? 'base' : gm === 'ly' ? lyHost(scen || XM.ly.scenNow()) : gm; }
+  // nombre para mostrar de una partida: el del escenario cuando la modalidad es solo un grupo de escenarios
+  function gameName(gm, scen) { const U = XM[gm]; return INNER.includes(gm) && U ? (U.engine.SCEN[scen] || U).name : U ? U.name : gm === 'ck' ? 'Ciudades y Caballeros' : gm === 'mach' ? 'Machinationes' : 'Clásico'; }
+  window.gameName = gameName; window.hostOf = (gm) => (INNER.includes(gm) ? hostOf(gm) : gm);
   function hubGames() {
     const info = window.GameInfo || {}, ico = (f) => { try { return f() || ''; } catch (e) { return ''; } };
     const one = (id, name, text, icoF, pl) => { const m = info[id] || {}; return Object.assign({ id, name, text, ico: () => ico(icoF), players: m.players || pl, mins: m.mins || [60, 90], fam: 'catan', orden: 50 }, m); };
@@ -40838,7 +41006,7 @@ window.GameInfo = {
       one('mach', 'Machinationes', 'Ideologías Señorío y Gremio, Potencias, empeño y cartas en respuesta. 3 a 4 jugadores.', () => window.Sprites && window.Sprites.ico('cards'), [3, 4]),
       one('base', 'Clásico', 'Reglas clásicas: 5 recursos, ladrón y cartas de desarrollo. También con el mapa de Family Edition. 3 a 6 jugadores.', () => window.Sprites && window.Sprites.ico('scroll'), [3, 6]),
       one('ck', 'Ciudades y Caballeros', 'Mejoras, metrópolis, cartas de progreso y asedios de bárbaros. 3 a 6 jugadores, a 13 puntos.', () => CK && CK.icon('ck-activate', '#f3e6c8'), [3, 6]),
-      ...Object.values(XM).map((x) => one(x.id, x.name, x.text, () => x.ico(), [x.min || 3, x.seats || 6])),
+      ...Object.values(XM).filter((x) => !INNER.includes(x.id)).map((x) => one(x.id, x.name, x.text, () => x.ico(), [x.min || 3, x.seats || 6])),
     ];
     return list.sort((a, b) => a.orden - b.orden || a.name.localeCompare(b.name));
   }
@@ -40848,7 +41016,7 @@ window.GameInfo = {
     const ls = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } };
     let favs = []; try { favs = JSON.parse(ls('isla.favs') || '[]'); } catch (e) { favs = []; }
     const isNew = (g) => g.nuevo && (Date.now() - Date.parse(g.nuevo)) / 864e5 < 45;
-    const short = (g) => g.mins[0] <= 45;
+    
     const mins = (g) => (g.mins[0] === g.mins[1] ? `${g.mins[0]}` : `${g.mins[0]}–${g.mins[1]}`) + ' min';
     const pls = (g) => (g.players[0] === g.players[1] ? `${g.players[0]}` : `${g.players[0]}–${g.players[1]}`);
     const artBg = (g) => `background:${g.bg || 'linear-gradient(135deg,#1d4a6e,#4f86b0)'}`;
@@ -40857,37 +41025,35 @@ window.GameInfo = {
     // la etiqueta NUEVO va solo en los 3 más recientes (o los marcados con destacado), para que destaque
     const BADGE = new Set(G.filter((g) => g.destacado || isNew(g)).sort((a, b) => (b.destacado ? 1 : 0) - (a.destacado ? 1 : 0) || Date.parse(b.nuevo || 0) - Date.parse(a.nuevo || 0) || a.orden - b.orden).slice(0, 3).map((g) => g.id));
     const badge = (g) => BADGE.has(g.id);
-    const cur = () => { const m = lob.querySelector('input[name=gmode]:checked'); return m ? m.value : 'mach'; };
+    const mode = () => { const m = lob.querySelector('input[name=gmode]:checked'); return m ? m.value : 'mach'; }, cur = () => hostOf(mode()); // cur: el juego de la tarjeta
     let filter = 'all', q = '';
-    const FILTERS = [['all', 'Todos'], ['fav', '★ Favoritos'], ['new', 'Nuevos'], ['short', 'Cortos']];
-    const pass = (g) => (filter === 'all' || (filter === 'fav' && favs.includes(g.id)) || (filter === 'new' && isNew(g)) || (filter === 'short' && short(g))) && (!q || (g.name + ' ' + g.text).toLowerCase().includes(q));
-    const card = (g) => `<button type="button" class="hb-g${g.id === cur() ? ' sel' : ''}" data-g="${g.id}">${badge(g) ? '<span class="hb-new">NUEVO</span>' : ''}<span class="hb-fav${favs.includes(g.id) ? ' on' : ''}" data-fav="${g.id}" title="Favorito">★</span>${art(g)}<b>${esc(g.name)}</b><span class="hb-gm">⏱ ${g.mins[0]}′ · 👤 ${pls(g)}</span></button>`;
+    // tres grupos que se entienden sin conocer los juegos; cada uno es también un filtro
+    const GROUPS = [['catan', 'Catan y expansiones', (g) => g.fam === 'mach' || g.fam === 'catan'], ['rapido', 'Rápidos y de cartas', (g) => g.fam === 'rapido'], ['aparte', 'Otros mundos', (g) => !['mach', 'catan', 'rapido'].includes(g.fam)]];
+    const FILTERS = [['all', 'Todos'], ...GROUPS, ['fav', '★ Favoritos', (g) => favs.includes(g.id)]];
+    // mapas y escenarios de cada juego, para contarlos y para que el buscador también los encuentre
+    const SC = {};
+    for (const g of G) { const d = document.createElement('div'); try { if (XM[g.id]) XM[g.id].lobby(d, () => {}); } catch (e) { /* sin opciones */ } SC[g.id] = (g.id === 'mx' ? window.MXEngine.SCENS.map((k) => window.MXEngine.SCEN[k].name) : g.id === 'base' ? ['Mapa al azar', 'Family Edition', 'Family Edition'] : g.id === 'ck' ? ['Mapa al azar'] : [...d.querySelectorAll('.nvscens button b')].map((b) => b.textContent)).concat((HOSTED[g.id] || []).flatMap((h) => h.ids.map((id) => XM[h.mode].engine.SCEN[id].name))); }
+    const low = (t) => window.I18N.t(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    const scHit = (g, qq) => (qq.length > 2 ? SC[g.id].find((n) => low(n).includes(qq)) : null);
+    const hit = (g, qq) => !qq || low(g.name).includes(qq) || low(g.text).includes(qq) || !!scHit(g, qq);
+    const pass = (g) => (FILTERS.find((f) => f[0] === filter)[2] || (() => true))(g) && hit(g, q);
+    const card = (g, qq) => `<button type="button" class="hb-g${g.id === cur() ? ' sel' : ''}" data-g="${g.id}">${badge(g) ? '<span class="hb-new">NUEVO</span>' : ''}<span class="hb-fav${favs.includes(g.id) ? ' on' : ''}" data-fav="${g.id}" title="Favorito">★</span>${art(g)}<b>${esc(g.name)}</b>${qq && !low(g.name).includes(qq) && scHit(g, qq) ? `<span class="hb-hit">🗺 ${esc(scHit(g, qq))}</span>` : `<span class="hb-gm">⏱ ${g.mins[0]}′ · 👤 ${pls(g)}</span>`}</button>`;
     const bindCards = (root, after) => root.querySelectorAll('[data-g]').forEach((b) => (b.onclick = (e) => {
       const f = e.target.closest('[data-fav]');
       if (f) { e.stopPropagation(); const id = f.dataset.fav; favs = favs.includes(id) ? favs.filter((x) => x !== id) : favs.concat(id); ls('isla.favs', JSON.stringify(favs)); sync(); if (after) after(true); return; }
-      pick(b.dataset.g); if (after) after(false);
+      pick(b.dataset.g, root.dataset.q || ''); if (after) after(false);
     }));
-    const pick = (id) => {
-      const r = lob.querySelector(`input[name=gmode][value="${id}"]`); if (!r) return;
-      r.checked = true; r.dispatchEvent(new Event('change', { bubbles: true })); ls('isla.lastMode', id); sync();
+    const pick = (id, qq) => {
+      if (cur() !== id) { const r = lob.querySelector(`input[name=gmode][value="${id}"]`); if (!r) return; r.checked = true; r.dispatchEvent(new Event('change', { bubbles: true })); ls('isla.lastMode', id); }
+      // si se llegó buscando un escenario, queda elegido
+      const g = byId(id), n = qq && !low(g.name).includes(qq) ? scHit(g, qq) : null; if (n) { const b = [...document.querySelectorAll('#lb-x .nvscens button')].find((x) => x.querySelector('b') && x.querySelector('b').textContent === window.I18N.t(n)); if (b) b.click(); }
+      sync();
     };
-    const mobile = () => matchMedia('(max-width:760px)').matches;
     const renderGrid = () => {
-      const box = $('#hb-grid'), list = G.filter(pass);
-      if (!list.length) { box.innerHTML = `<p class="hb-empty">${filter === 'fav' ? 'Toca la ★ de un juego para tenerlo aquí.' : 'Ningún juego coincide.'}</p>`; return; }
-      box.innerHTML = list.map(card).join('');
-      // en PC se ven 2 filas; si hay más, la última tarjeta abre la lista completa
-      if (!mobile() && !lob.classList.contains('lb-flat')) {
-        // caben tantas filas como permita la pantalla (mínimo 2); si sobran juegos, la última tarjeta abre la lista completa
-        box.style.removeProperty('--hb-arth');
-        const cols = getComputedStyle(box).gridTemplateColumns.split(' ').filter(Boolean).length || 4, c0 = box.firstElementChild, a0 = c0 && c0.querySelector('.hb-gart');
-        const gap = parseFloat(getComputedStyle(box).rowGap) || 10, avail = box.parentElement.clientHeight - box.offsetTop + box.parentElement.offsetTop;
-        const H = c0 ? c0.offsetHeight : 0, A = a0 ? a0.offsetHeight : 0, minH = H - A + 60;
-        const rows = H ? Math.max(2, Math.floor((avail + gap) / (minH + gap))) : 2, fit = cols * rows;
-        // el dibujo crece o se achica para que las filas llenen el espacio (sin dejar un tercio vacío)
-        if (H) box.style.setProperty('--hb-arth', Math.max(60, Math.min(140, Math.floor(A + (avail - rows * H - (rows - 1) * gap) / rows))) + 'px');
-        if (list.length > fit) { [...box.children].slice(fit - 1).forEach((c) => c.remove()); box.insertAdjacentHTML('beforeend', `<button type="button" class="hb-g hb-more" id="hb-more"><span class="hb-gart">＋${list.length - fit + 1}</span><b>Ver todos</b><span class="hb-gm">${list.length} juegos</span></button>`); $('#hb-more').onclick = openAll; }
-      }
+      const box = $('#hb-grid'), list = G.filter(pass); box.dataset.q = q;
+      if (!list.length) { box.innerHTML = `<p class="hb-empty">${filter === 'fav' && !q ? 'Toca la ★ de un juego para tenerlo aquí.' : 'Ningún juego coincide.'}</p>`; return; }
+      const row = (l) => `<div class="hb-row">${l.map((g) => card(g, q)).join('')}</div>`;
+      box.innerHTML = filter === 'all' && !q ? GROUPS.map(([k, t, f]) => `<section class="hb-sec" data-sec="${k}"><h4>${t} <small>${list.filter(f).length}</small></h4>${row(list.filter(f))}</section>`).join('') : row(list);
       bindCards(box);
     };
     const week = () => {
@@ -40901,19 +41067,39 @@ window.GameInfo = {
     };
     const levelTxt = () => { const s = [...lob.querySelectorAll('.prow')].find((r) => r.querySelector('.ptype').value === 'bot'); return s ? LEVELS[(+s.querySelector('.plevel').value || 2) - 1] : ''; };
     const renderPick = () => {
-      const g = byId(cur()), rows = [...lob.querySelectorAll('.prow')].filter((r) => r.querySelector('.ptype').value !== 'off'), bots = rows.filter((r) => r.querySelector('.ptype').value === 'bot').length;
+      const m = mode(), inf = (window.GameInfo || {})[m] || {}, g = Object.assign({}, byId(cur()), m !== cur() ? { mins: inf.mins, players: [3, XM[m].max()] } : {}), rows = [...lob.querySelectorAll('.prow')].filter((r) => r.querySelector('.ptype').value !== 'off'), bots = rows.filter((r) => r.querySelector('.ptype').value === 'bot').length;
       $('#hb-art').innerHTML = `${art(g, true)}${badge(g) ? '<span class="hb-new">NUEVO</span>' : ''}<button type="button" class="hb-swap" id="hb-swap">Cambiar juego ▾</button>`;
       $('#hb-swap').onclick = openAll;
       $('#hb-name').textContent = g.name;
       $('#hb-meta').innerHTML = `<span>⏱ ${mins(g)}</span><span>👤 ${pls(g)}</span><span>🏆 ${esc($('#vpwin').value)}</span>`;
       $('#hb-text').textContent = g.text;
+      renderScen(g);
       const tt = $('#ttime'), tab = hub.dataset.tab;
       $('#hb-set').innerHTML = tab === 'azar' ? `<div><span>Rivales</span><b>Gente conectada; si falta alguien, juega un bot</b></div>` : tab === 'amigos' ? `<div><span>Sala</span><b>Tú y ${Math.max(1, rows.length - 1)} amigo${rows.length - 1 === 1 ? '' : 's'} con código</b></div><div><span>Puntos</span><b>${esc($('#vpwin').value)}</b></div>`
-        : `<div><span>Rivales</span><b>${bots} bot${bots === 1 ? '' : 's'}${bots ? ' · ' + esc(levelTxt()) : ''}</b></div><div><span>Mapa</span><b>${XM[g.id] && XM[g.id].mapTxt ? XM[g.id].mapTxt() : g.id === 'base' && famOpt() && rows.length < 5 ? 'Family Edition' : 'Al azar'}</b></div><div><span>Tiempo total</span><b>${esc(((window.TurnTimer ? window.TurnTimer.OPTIONS : []).find((o) => String(o.min) === (tt ? tt.value : '0')) || { label: 'Sin límite' }).label)}</b></div>`;
+        : `<div><span>Rivales</span><b>${bots} bot${bots === 1 ? '' : 's'}${bots ? ' · ' + esc(levelTxt()) : ''}</b></div><div><span>Tiempo total</span><b>${esc(((window.TurnTimer ? window.TurnTimer.OPTIONS : []).find((o) => String(o.min) === (tt ? tt.value : '0')) || { label: 'Sin límite' }).label)}</b></div>`;
     };
+    // Mapa o escenario elegido, a la vista en la portada; al tocarlo se abre la lista completa de ese juego
+    const chosen = () => [...document.querySelectorAll('#lb-x .nvscens button.on')];
+    const renderScen = (g) => {
+      const on = chosen(), n = SC[g.id].length, b = $('#hb-scen'), pic = on[0] && on[0].querySelector('svg,.frsi'), none = !on.length || g.id === 'mach';
+      const d = document.querySelector('#lb-x .nvdesc');
+      b.disabled = none; b.classList.toggle('none', none);
+      b.innerHTML = `${pic && !none ? `<i class="hb-spic">${pic.outerHTML}</i>` : ''}<span class="hb-stx"><small>Mapa o escenario</small><b>${none ? (XM[g.id] && XM[g.id].mapTxt ? XM[g.id].mapTxt() : 'Mapa al azar') : on.map((x) => x.querySelector('b').textContent).join(' · ')}</b>${d && !none ? `<em>${d.textContent}</em>` : ''}</span>${none ? '' : `<span class="hb-sgo">${n > 1 ? `Elegir entre ${n} ›` : 'Cambiar ›'}</span>`}`;
+      const box = $('#lb-game'); if (box) { box.innerHTML = `${art(g)}<div><b>${esc(g.name)}</b><span>${esc(g.text)}</span></div><button type="button" id="lb-gchg">Cambiar juego</button>`; $('#lb-gchg').onclick = openAll; }
+    };
+    // la lista vive en «Mapa y jugadores» (#lb-x); aquí se muestra la misma en una ventana y al cerrar vuelve a su lugar
+    const openScen = () => {
+      const g = byId(cur()), v = document.createElement('div'), x = $('#lb-x'); v.id = 'scenview'; v.className = 'pcview';
+      v.innerHTML = `<div class="pcv-box scen-box" role="dialog" aria-label="Mapa o escenario"><div class="scen-h"><small>${esc(g.name)}</small><h2>Elige mapa o escenario</h2></div><div class="scen-l"></div><button type="button" class="primary scen-ok">Listo</button></div>`;
+      const shut = () => { const h = $('#lb-xbox'); if (h) h.appendChild(x); v.remove(); removeEventListener('keydown', key); sync(); }, key = (e) => { if (e.key === 'Escape') shut(); };
+      v.querySelector('.scen-l').appendChild(x); v.onclick = (e) => { if (e.target === v || e.target.closest('.scen-ok')) shut(); }; v.shut = shut; addEventListener('keydown', key);
+      document.body.appendChild(v); const o = x.querySelector('button.on'); if (o) o.scrollIntoView({ block: 'center' });
+    };
+    $('#hb-scen').onclick = openScen;
+    lob.addEventListener('scen', () => renderPick());
     const renderChips = () => {
-      $('#hb-chips').innerHTML = FILTERS.map(([k, t]) => `<button type="button" class="hb-chip${filter === k ? ' on' : ''}" data-f="${k}">${t}${k === 'all' ? ` <small>${G.length}</small>` : ''}</button>`).join('');
-      $('#hb-chips').querySelectorAll('[data-f]').forEach((b) => (b.onclick = () => { filter = b.dataset.f; renderChips(); renderGrid(); }));
+      $('#hb-chips').innerHTML = FILTERS.map(([k, t]) => `<button type="button" class="hb-chip${filter === k ? ' on' : ''}" data-f="${k}">${t}${k === 'fav' ? '' : ` <small>${G.filter(FILTERS.find((f) => f[0] === k)[2] || (() => true)).length}</small>`}</button>`).join('');
+      $('#hb-chips').querySelectorAll('[data-f]').forEach((b) => (b.onclick = () => { filter = b.dataset.f; renderChips(); renderGrid(); $('#hb-grid').scrollTop = 0; }));
       $('#hb-all').textContent = `Ver todos (${G.length}) ›`;
     };
     const setTab = (t) => {
@@ -40926,17 +41112,17 @@ window.GameInfo = {
     function openAll() {
       const pr = P(); if (!pr) return;
       let qq = '';
-      const groups = [['Nuevos', (g) => isNew(g)], ['★ Favoritos', (g) => favs.includes(g.id)], ['Machinationes', (g) => g.fam === 'mach'], ['Catan y expansiones', (g) => g.fam === 'catan'], ['Escenarios', (g) => g.fam === 'escenario'], ['Juegos aparte', (g) => g.fam === 'aparte'], ['Otros', (g) => !['mach', 'catan', 'escenario', 'aparte'].includes(g.fam)]];
-      pr.overlay(`<div class="hb-sheet"><h2>Juegos</h2><input type="search" id="hb-sq" placeholder="Buscar juego" autocomplete="off"><div id="hb-sl"></div></div>`);
+      const groups = [['★ Favoritos', (g) => favs.includes(g.id)], ...GROUPS.map((x) => [x[1], x[2]])];
+      pr.overlay(`<div class="hb-sheet"><h2>Juegos</h2><input type="search" id="hb-sq" placeholder="Buscar juego o escenario" autocomplete="off"><div id="hb-sl"></div></div>`);
       const draw = () => {
-        const ok = (g) => !qq || (g.name + ' ' + g.text).toLowerCase().includes(qq);
-        $('#hb-sl').innerHTML = groups.map(([t, f]) => { const l = G.filter((g) => f(g) && ok(g)); return l.length ? `<h4>${t}</h4><div class="hb-grid">${l.map(card).join('')}</div>` : ''; }).join('') || '<p class="hb-empty">Ningún juego coincide.</p>';
+        $('#hb-sl').dataset.q = qq; const ok = (g) => hit(g, qq);
+        $('#hb-sl').innerHTML = groups.map(([t, f]) => { const l = G.filter((g) => f(g) && ok(g)); return l.length ? `<h4>${t}</h4><div class="hb-grid">${l.map((g) => card(g, qq)).join('')}</div>` : ''; }).join('') || '<p class="hb-empty">Ningún juego coincide.</p>';
         bindCards($('#hb-sl'), (fav) => { if (fav) draw(); else pr.close(); });
       };
-      $('#hb-sq').oninput = (e) => { qq = e.target.value.trim().toLowerCase(); draw(); };
+      $('#hb-sq').oninput = (e) => { qq = low(e.target.value.trim()); draw(); };
       draw();
     }
-    $('#hb-q').oninput = (e) => { q = e.target.value.trim().toLowerCase(); renderGrid(); };
+    $('#hb-q').oninput = (e) => { q = low(e.target.value.trim()); renderGrid(); };
     $('#hb-all').onclick = openAll;
     hub.querySelectorAll('.hb-tabs [data-tab]').forEach((b) => (b.onclick = () => setTab(b.dataset.tab)));
     $('#hb-home').onclick = () => { const a = $('#app'); if (a) a.scrollTop = 0; hub.scrollTop = 0; };
@@ -40955,9 +41141,9 @@ window.GameInfo = {
       lob.querySelectorAll('.prow').forEach((r, i) => setType(r, i ? 'remote' : 'human'));
       lob.querySelector('.ptype').dispatchEvent(new Event('change')); go(2);
     };
-    lob.addEventListener('change', (e) => { if (e.target.matches('.ptype,.plevel,#vpwin,#ttime,input[name=gmode]')) renderPick(); });
-    addEventListener('resize', () => { if (document.body.contains(hub)) renderGrid(); });
+    lob.addEventListener('change', (e) => { if (e.target.matches('.ptype,.plevel,#vpwin,#ttime')) renderPick(); else if (e.target.matches('input[name=gmode]')) sync(); });
     lob.hubSync = sync;
+    const cm = lob.querySelector('input[name=gmode]:checked'); if (cm) cm.dispatchEvent(new Event('change')); // el conteo de arriba usó las listas: se vuelven a dibujar en su lugar
     renderWeek(); setTab(['bots', 'amigos', 'azar'].includes(ls('isla.hubtab')) ? ls('isla.hubtab') : 'bots'); sync();
   }
   // Partida de práctica (pedido del creador): Machinationes contra 2 bots, con la preparación ya hecha.
@@ -41062,7 +41248,7 @@ window.GameInfo = {
     $('#app').innerHTML = `
       <div class="game tabbed${isCK() ? ' ck' : ''}${X() ? ' ' + X().id : ''}${S.px ? ' pe' : ''}">
         <header>
-          <div class="logo small">Machi<b>nationes</b> <small class="muted">· ${X() ? X().name : isCK() ? 'Ciudades y Caballeros' : 'clásico'}</small></div>
+          <div class="logo small">Machi<b>nationes</b> <small class="muted">· ${X() ? gameName(S.mode, S.scen) : isCK() ? 'Ciudades y Caballeros' : 'Clásico'}</small></div>
           <div id="status"></div>
           <span id="ttimer" style="display:none"></span><div class="hbtns"><button id="btnRules" title="Reglas">Reglas</button><button id="btnMenu">Menú</button></div>
         </header>
@@ -41075,7 +41261,7 @@ window.GameInfo = {
           </aside>
         </main>
         <div id="rivals"></div>
-        <div class="mtabs"><button data-log="1" class="mt-log" title="Registro">📜</button><button data-dr="top" class="mt-top" title="Resumen de los rivales">👥 Rivales</button><button data-dr="left" class="mt-left" title="Comerciar">⇄</button><button data-dr="right" class="mt-right" title="Costes y construir">${window.Sprites ? window.Sprites.martillos : '🛠'}</button><button data-dr="bottom" class="mt-bottom" title="Mi mano">🂠 Mi mano</button></div>
+        <div class="mtabs"><button data-log="1" class="mt-log" title="Registro">📜</button><button data-dr="top" class="mt-top" title="Resumen de los rivales">👥 Rivales</button><button data-dr="left" class="mt-left" title="Comerciar">⇄<small>Comerciar</small></button><button data-dr="right" class="mt-right" title="Costes y construir">${window.Sprites ? window.Sprites.martillos : '🛠'}<small>Construir</small></button><button data-dr="bottom" class="mt-bottom" title="Mi mano">🂠 Mi mano</button></div>
         <footer>
           <button class="drclose" data-close="1">Cerrar ✕</button>
           <div id="hand"></div>
@@ -41253,7 +41439,7 @@ window.GameInfo = {
     switch (S.phase) {
       case 'setup': return `${who}: coloca ${S.setup.step === 'settlement' ? 'un poblado' : 'una carretera junto a tu poblado'} (preparación ${S.setup.idx < S.players.length ? '1ª' : '2ª'} ronda)`;
       case 'order': return `${who}: arroja los dados para ver quién parte`;
-      case 'preroll': return `${who}: tira los dados${you ? ' (o juega una carta)' : ''}`;
+      case 'preroll': return `${who}: arroja los dados${you ? ' (o juega una carta)' : ''}`;
       case 'discard': return isCK() ? 'Los jugadores que deben descartar eligen la mitad de sus cartas' : `Ladrón: los jugadores con más de ${S.rules.discardLimit} cartas descartan la mitad`;
       case 'moveRobber': return `${who}: mueve el ladrón a otro terreno`;
       case 'steal': return `${who}: elige a quién robar`;
@@ -41430,7 +41616,7 @@ window.GameInfo = {
     const can = (id) => { const b = document.getElementById(id); return !!(b && !b.disabled); };
     const me = viewer != null && !needsPrivacy() ? S.players[viewer] : null;
     const inv = me ? `<div class="cinv"><div class="cth">Tus recursos <small>· ${E.handTotal(shownH(me))} en total</small></div><div class="cards">${handStacks(me)}</div></div>` : '';
-    el.innerHTML = inv + window.CostUI.table({ rows, icons: Object.fromEntries(RES.map((r) => [r, ICON[r]])), names: RNAME, color: viewer != null ? S.players[viewer].color : null, can });
+    el.innerHTML = inv + window.CostUI.table({ rows, icons: Object.fromEntries(RES.map((r) => [r, ICON[r]])), names: RNAME, color: viewer != null ? S.players[viewer].color : null, can, have: me ? shownH(me) : null });
     el.querySelectorAll('.ctr.buy').forEach((r) => (r.onclick = () => { const b = document.getElementById(r.dataset.cbuy); if (b && !b.disabled) b.click(); }));
   }
   let autoClosed = null;
@@ -41627,7 +41813,7 @@ window.GameInfo = {
 
   // Computador: panel al lado de la mano (informe UX/UI): mis puntos y mis títulos
   function renderSide() {
-    if (window.Desk) window.Desk.bar({ gameover: S.phase === 'gameover', myTurn: myTurn() });
+    if (window.Desk) window.Desk.bar({ gameover: S.phase === 'gameover', myTurn: myTurn(), onMap: !!mode || ['setup', 'moveRobber', 'roadBuilding'].includes(S.phase) });
     if (window.Chat) window.Chat.sync();
     const el = $('#side'); if (!el) return;
     if (!matchMedia(DESK).matches || viewer == null) { if (el.innerHTML) el.innerHTML = ''; return; }
@@ -41724,9 +41910,10 @@ window.GameInfo = {
     if (kind === 'trade') return renderTrade(M, box);
     if (kind === 'gameover') {
       const w = S.players[S.winner], ov = X() && X().overText ? X().overText(S) : null; // final especial: sin ganador o compartido
+      const iWon = w && !w.bot && (online() ? w.id === viewer : S.players.filter((p) => !p.bot).length === 1); // con varias personas en el mismo aparato va el nombre
       const rows = S.players.map((p) => ({ p, vp: E.vpOf(S, p.id, true) })).sort((a, b) => b.vp - a.vp)
         .map(({ p, vp }) => `<tr><td><span class="dot" style="background:${p.color}"></span>${esc(p.name)}</td><td>${vp} pts</td><td class="muted sm">${E.vpParts(S, p.id).map(([k, v]) => `${esc(k)} ${v < 0 ? '−' + -v : '+' + v}`).join(' · ')}</td></tr>`).join('');
-      M.innerHTML = box(ov ? ov.title : `🏆 ¡${esc(w.name)} gana!`, `${ov ? `<p>${ov.note}</p>` : ''}<p class="muted">Turno ${S.turn}.</p><table class="score">${rows}</table>${X() && X().endHtml ? X().endHtml(S) : ''}${window.CostUI.vpChart(S.vpHist, S.players, goal(0))}`, `<button id="m-x">Ver tablero</button>${online() ? '' : '<button id="m-re">Revancha</button>'}<button class="primary" id="m-new">Nueva partida</button>`);
+      M.innerHTML = box(ov ? ov.title : iWon ? '🏆 ¡Ganaste!' : `🏆 ¡${esc(w.name)} gana!`, `${ov ? `<p>${ov.note}</p>` : ''}<p class="muted">Turno ${S.turn}.</p><table class="score fin">${rows}</table>${X() && X().endHtml ? X().endHtml(S) : ''}${window.CostUI.vpChart(S.vpHist, S.players, goal(0))}`, `<button id="m-x">Ver tablero</button>${online() ? '' : '<button id="m-re">Revancha</button>'}<button class="primary" id="m-new">Nueva partida</button>`);
       if ($('#m-re')) $('#m-re').onclick = () => { modal = null; rematch(S); };
       $('#m-x').onclick = () => { S.ui = Object.assign(S.ui || {}, { goSeen: true }); render(); };
       $('#m-new').onclick = (e) => { const b = e.currentTarget; if (S.phase !== 'gameover' && !b.dataset.sure) { b.dataset.sure = '1'; b.textContent = '¿Seguro? Se perderá la partida en curso. Toca otra vez'; b.classList.add('danger'); return; } if (window.Profile && window.Profile.quit) window.Profile.quit(); if (!(online() && Net.isClient())) try { localStorage.removeItem(SAVE_KEY); } catch (e) {} modal = null; showSetup() };
@@ -41735,8 +41922,8 @@ window.GameInfo = {
     if (kind === 'menu') {
       M.innerHTML = box('Menú', `<div class="choices col">
         <label>Velocidad de los bots <select id="m-speed"><option value="3500">Muy lenta</option><option value="2000">Lenta</option><option value="650">Normal</option><option value="250">Rápida</option></select></label>
-        ${online() && Net.isClient() ? '<button id="m-new">Salir de la sala</button>' : `<button id="m-new">Abandonar y crear nueva partida${online() ? ' (cierra la sala)' : ''}</button>`}
         ${window.TopBar.menuHtml()}${orientButtons()}
+        ${online() && Net.isClient() ? '<button id="m-new" class="mquit">Salir de la sala</button>' : `<button id="m-new" class="mquit">Abandonar y crear nueva partida${online() ? ' (cierra la sala)' : ''}</button>`}
         <p class="muted">${online() && Net.isClient() ? 'Partida online: la guarda el anfitrión.' : 'La partida se guarda sola en este navegador.'} Semilla del tablero: ${S.initialSeed}<br>${versionText()}</p></div>`, `<button class="primary" id="m-x">Volver al juego</button>`);
       $('#m-speed').value = String(botDelay);
       $('#m-speed').onchange = (e) => { botDelay = +e.target.value; S.ui = Object.assign(S.ui || {}, { botDelay }); save(); };
@@ -41863,6 +42050,7 @@ window.GameInfo = {
   function versionText() { const app = window.GAME_APP && window.GAME_APP.label ? ' · app ' + esc(window.GAME_APP.label) : ''; return `Versión del juego ${esc(window.GAME_BUILD || 'dev')}${app}`; }
   // botón Atrás (app Android): true = el juego lo atendió (la app no hace nada más); false solo en la portada del inicio
   function back() {
+    { const v = document.getElementById('scenview'); if (v && v.shut) { v.shut(); return true; } }
     if (window.RulesGuide && window.RulesGuide.isOpen()) return window.RulesGuide.back();
     const cat = document.querySelector('#catalog'); if (cat && cat.isConnected && window.Catalog) { window.Catalog.close(); return true; }
     // dentro de la partida Atrás nunca ofrece salir (Jp 2026-12-22): cierra lo abierto o no hace nada, y siempre devuelve true
